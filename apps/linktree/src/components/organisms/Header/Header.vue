@@ -90,9 +90,13 @@ onMounted(async () => {
     </button>
 
     <div class="hero__scroll" aria-hidden="true">
-      <div class="hero__scroll-mouse">
-        <div class="hero__scroll-dot"></div>
-      </div>
+      <span class="hero__scroll-mouse">
+        <span class="hero__scroll-wheel"></span>
+      </span>
+      <span class="hero__scroll-chevrons">
+        <span class="hero__scroll-chevron"></span>
+        <span class="hero__scroll-chevron"></span>
+      </span>
     </div>
   </section>
 </template>
@@ -113,20 +117,33 @@ onMounted(async () => {
   }
 }
 
-@keyframes scroll-dot {
+@keyframes scroll-wheel {
   0% {
-    transform: translateX(-50%) translateY(0);
+    transform: translate(-50%, 0) scaleY(1);
     opacity: 0;
   }
-  15% {
+  20% {
     opacity: 1;
   }
-  85% {
-    opacity: 1;
+  60% {
+    transform: translate(-50%, 0.75rem) scaleY(0.6);
+    opacity: 0;
   }
   100% {
-    transform: translateX(-50%) translateY(1.6rem);
+    transform: translate(-50%, 0.75rem) scaleY(0.6);
     opacity: 0;
+  }
+}
+
+@keyframes scroll-chevron {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(-0.25rem) rotate(45deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(0.25rem) rotate(45deg);
   }
 }
 
@@ -269,33 +286,54 @@ onMounted(async () => {
 
   .hero__scroll {
     position: absolute;
-    bottom: 3.5rem;
+    bottom: 3rem;
     left: 50%;
     transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
     pointer-events: none;
     opacity: 0.5;
   }
 
   .hero__scroll-mouse {
-    width: 0.175rem;
-    height: 3rem;
     position: relative;
-    border-radius: 0.175rem;
-    overflow: hidden;
-    mask-image: linear-gradient(to bottom, transparent 0%, black 45%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 45%);
+    width: 1.5rem;
+    height: 2.4rem;
+    border: 0.125rem solid v.$on-surface-variant;
+    border-radius: 1rem;
   }
 
-  .hero__scroll-dot {
+  .hero__scroll-wheel {
     position: absolute;
-    top: 0;
+    top: 0.45rem;
     left: 50%;
-    transform: translateX(-50%);
-    width: 0.175rem;
-    height: 1.25rem;
-    border-radius: 0.175rem;
+    width: 0.2rem;
+    height: 0.5rem;
+    border-radius: 0.1rem;
     background: v.$gradient-pink-orange;
-    animation: scroll-dot 1.8s ease-in-out infinite;
+    transform-origin: top;
+    animation: scroll-wheel 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  .hero__scroll-chevrons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero__scroll-chevron {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: -0.15rem;
+    border-right: 0.125rem solid v.$pink;
+    border-bottom: 0.125rem solid v.$orange;
+    animation: scroll-chevron 1.8s ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.2s;
+    }
   }
 
   @media (max-width: 40rem) {
@@ -307,8 +345,14 @@ onMounted(async () => {
   .hero__contact {
     animation: none;
   }
-  .hero__scroll-dot {
+  .hero__scroll-wheel,
+  .hero__scroll-chevron {
     animation: none;
+  }
+
+  .hero__scroll-chevron {
+    opacity: 1;
+    transform: rotate(45deg);
   }
 }
 </style>
