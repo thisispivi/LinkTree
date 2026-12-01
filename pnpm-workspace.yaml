@@ -15,6 +15,10 @@ allowBuilds:
   "@parcel/watcher": false
   "esbuild": true
 
+overrides:
+  # GHSA-ghv9-86vm-4v8m: ESLint still asks for cross-spawn 7.0.
+  "cross-spawn@>=7.0.0 <7.1.0": ^7.1.2
+
 auditConfig:
   ignoreGhsas:
     # picomatch ReDoS on repeated extglobs: every release up to 4.0.7 is affected
