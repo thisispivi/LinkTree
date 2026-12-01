@@ -1,5 +1,8 @@
-import Project from "./Project/Project.vue";
-export { Project };
+import ProjectChapter from "./ProjectChapter/ProjectChapter.vue";
+export { ProjectChapter };
+
+import ProjectScreens from "./ProjectScreens/ProjectScreens.vue";
+export { ProjectScreens };
 
 import SelectLanguage from "./SelectLanguage/SelectLanguage.vue";
 export { SelectLanguage };

@@ -24,6 +24,7 @@ const REPOSITORY = "https://github.com/thisispivi/LinkTree";
 @use "../../../styles/variables.scss" as v;
 
 .site-footer {
+  scroll-snap-align: end;
   display: flex;
   flex-direction: column;
   align-items: center;

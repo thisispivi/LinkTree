@@ -195,14 +195,11 @@ function handleResize(): void {
   const el = canvasRef.value;
   if (!el) return;
   const rect = el.getBoundingClientRect();
-  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  dpr = 0.5;
   width = rect.width;
   height = rect.height;
   el.width = width * dpr;
   el.height = height * dpr;
-
-  const s = getScale();
-  el.style.filter = `blur(${Math.round(60 * s)}px)`;
 
   initBubbles();
   if (isReducedMotion) draw();
@@ -248,7 +245,5 @@ onUnmounted(() => {
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  mix-blend-mode: screen;
-  filter: blur(3.75rem);
 }
 </style>
