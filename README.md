@@ -152,6 +152,18 @@ the site to GitHub Pages. Dependabot alerts and security updates are on; the
 └── resume/                 # Resume PDFs (EN, IT) linked from the page
 ```
 
+## Credits
+
+- The fonts are [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans)
+  and [Playfair Display](https://fonts.google.com/specimen/Playfair+Display),
+  served by Google Fonts under the
+  [SIL Open Font License](https://openfontlicense.org/).
+- Animations use [GSAP](https://gsap.com/) and its ScrollTrigger plugin, under
+  the [GSAP standard license](https://gsap.com/standard-license/).
+- GitHub, Instagram, LinkedIn, X, YouTube, and Facebook logos are trademarks of
+  their owners.
+- Project images are hosted on [Bunny CDN](https://bunny.net/).
+
 ## License
 
 [MIT](./LICENSE)
