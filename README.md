@@ -14,7 +14,9 @@ A personal portfolio and link page built with Vue 3, TypeScript, and GSAP. It
 has a dark theme with gradient accents, project cards that tilt in 3D under the
 pointer, scroll-triggered animations, and English and Italian translations.
 
-![Vue.js](https://img.shields.io/badge/vuejs-%2335495e.svg?style=for-the-badge&logo=vuedotjs&logoColor=%234FC08D) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![pnpm](https://img.shields.io/badge/pnpm-%23CB3837.svg?style=for-the-badge&logo=pnpm&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![ESLint](https://img.shields.io/badge/ESLint-4B3263?style=for-the-badge&logo=eslint&logoColor=white) ![SASS](https://img.shields.io/badge/SASS-hotpink.svg?style=for-the-badge&logo=SASS&logoColor=white) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![GSAP](https://img.shields.io/badge/gsap-0AE448.svg?style=for-the-badge&logo=greensock&logoColor=black) ![Prettier](https://img.shields.io/badge/prettier-F7B93E.svg?style=for-the-badge&logo=prettier&logoColor=black) ![GitHub Pages](https://img.shields.io/badge/github_pages-222222.svg?style=for-the-badge&logo=github&logoColor=white)
+![Vue.js](https://img.shields.io/badge/vuejs-%2335495e.svg?style=for-the-badge&logo=vuedotjs&logoColor=%234FC08D) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![pnpm](https://img.shields.io/badge/pnpm-%23F69220.svg?style=for-the-badge&logo=pnpm&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![ESLint](https://img.shields.io/badge/ESLint-4B3263?style=for-the-badge&logo=eslint&logoColor=white) ![SASS](https://img.shields.io/badge/SASS-hotpink.svg?style=for-the-badge&logo=SASS&logoColor=white) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![GSAP](https://img.shields.io/badge/gsap-0AE448.svg?style=for-the-badge&logo=greensock&logoColor=black) ![Prettier](https://img.shields.io/badge/prettier-F7B93E.svg?style=for-the-badge&logo=prettier&logoColor=black) ![GitHub Pages](https://img.shields.io/badge/github_pages-222222.svg?style=for-the-badge&logo=github&logoColor=white)
+
+The site is live at <https://linktree.pivi.dev/>.
 
 ## Tech Stack
 
@@ -59,6 +61,23 @@ pointer, scroll-triggered animations, and English and Italian translations.
 - The copyright year and the owner's name.
 - The app version, linked to its GitHub release, and a link to the repository.
 
+## How it works
+
+```mermaid
+flowchart LR
+    Projects["src/data/projects.ts"] --> App["Vue 3 app"]
+    Locales["src/i18n locales"] --> App
+    Resume["resume/ PDFs"] --> App
+    App --> Build["Vite build"]
+    Build --> Pages["GitHub Pages"]
+```
+
+1. Projects, translations, and the resume PDFs live in the repository. There
+   is no backend or CMS.
+2. Vite builds a static site from them.
+3. When a new version reaches `main`, the Release workflow deploys the build to
+   GitHub Pages.
+
 ## Getting Started
 
 Requires Node.js and [pnpm](https://pnpm.io/installation).
@@ -70,15 +89,23 @@ pnpm install
 pnpm dev
 ```
 
+### Commands
+
+Run them from the repository root.
+
+| Command                | What it does                                |
+| ---------------------- | ------------------------------------------- |
+| `pnpm dev`             | Starts the development server               |
+| `pnpm build`           | Type checks and builds the site             |
+| `pnpm preview`         | Serves the production build                 |
+| `pnpm lint`            | ESLint                                      |
+| `pnpm lint:fix`        | Fixes lint errors                           |
+| `pnpm knip`            | Finds unused files, exports, and packages   |
+| `pnpm update:packages` | Updates dependencies with npm-check-updates |
+
 ## Development checks
 
-Run the project checks from the repository root:
-
-```bash
-pnpm lint
-pnpm knip
-pnpm build
-```
+Run `pnpm lint`, `pnpm knip`, and `pnpm build` before pushing.
 
 To update dependencies, run `pnpm update:packages`, review the changes, and then
 run `pnpm install`. npm-check-updates is configured to leave TypeScript on its
