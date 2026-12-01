@@ -37,7 +37,8 @@
   "categories": {
     "work": "Work",
     "projects": "Projects",
-    "aiGenerated": "AI Generated"
+    "aiGenerated": "AI Generated",
+    "deprecated": "Deprecated"
   },
   "header": {
     "description": "Full Stack Developer and Machine Learning Consultant"

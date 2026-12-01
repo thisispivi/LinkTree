@@ -46,7 +46,7 @@ The site is live at <https://linktree.pivi.dev/>.
 - A "Selected Work" section with one card per project defined in
   `apps/linktree/src/data/projects.ts`.
 - Each card has an image, a title, a description that expands with More and
-  collapses with Less, category pills (Work, Projects, AI Generated), and a
+  collapses with Less, category pills (Work, Projects, AI Generated, Deprecated), and a
   GitHub button when the project has a repository link.
 - Clicking a card opens the project. Cards fade in on scroll and tilt toward
   the pointer.
