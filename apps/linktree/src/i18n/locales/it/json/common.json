@@ -2,8 +2,8 @@
   "projects": {
     "sectionTitle": "I miei progetti",
     "syrto": {
-      "title": "Syrto",
-      "description": "Syrto® è una piattaforma avanzata per individuare opportunità di business, gestire i rischi e prevedere le prestazioni di clienti e fornitori. Integra reti neurali e machine learning con competenze finanziarie, offrendo una soluzione completa per il decision-making."
+      "title": "Syrto Next",
+      "description": "Syrto Next è la piattaforma di financial intelligence per analisti, consulenti e team M&A. Copre oltre un milione di aziende italiane con bilanci riclassificati, più di 80 indici, assetti proprietari e governance, score proprietari e previsioni, e li trasforma in report AI e liste di target per sales e M&A."
     },
     "travelMap": {
       "title": "Travel Map",
@@ -32,7 +32,22 @@
     "boardGamesTracker": {
       "title": "Board Games Tracker",
       "description": "Un’applicazione self-hosted per gestire la propria collezione di giochi da tavolo e scegliere cosa giocare durante le serate. Include lista desideri, importazione da BoardGameGeek, ricerca dei giochi con immagini, statistiche, librerie condivisibili e distribuzione tramite Docker Compose."
-    }
+    },
+    "widgets": {
+      "title": "Pivi Widgets",
+      "description": "Widget per la schermata home di Android con orologio, meteo, calendario, attività quotidiana e luci Philips Hue, con una dashboard unica e uno stile diverso per ogni widget."
+    },
+    "music": {
+      "title": "Music",
+      "description": "Un sito statico per la mia serie di playlist Spotify, con copertine, tracce, il player di Spotify, statistiche e una timeline di ogni uscita."
+    },
+    "dailyLog": {
+      "title": "DailyLog",
+      "description": "Un diario web privato per pasti, allenamenti, sonno e peso, con report, grafici ed esportazioni in PDF ed Excel."
+    },
+    "liveSite": "Sito",
+    "sourceCode": "Codice",
+    "projectsNav": "Vai a un progetto"
   },
   "categories": {
     "work": "Lavoro",
@@ -43,8 +58,5 @@
   "header": {
     "description": "Sviluppatore Full Stack e consulente di Machine Learning"
   },
-  "more": "Altro",
-  "less": "Meno",
-  "contactMe": "Contattami",
-  "viewProject": "Vedi Progetto"
+  "contactMe": "Contattami"
 }
