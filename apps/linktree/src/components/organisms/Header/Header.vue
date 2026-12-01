@@ -64,7 +64,7 @@ onMounted(async () => {
       { y: 0, opacity: 1, scale: 1, duration: 0.6, clearProps: "transition" },
       "-=0.2"
     )
-    .to(scrollHint, { opacity: 0.5, duration: 0.8 }, "-=0.1");
+    .to(scrollHint, { opacity: 0.8, duration: 0.8 }, "-=0.1");
 });
 </script>
 
@@ -90,13 +90,9 @@ onMounted(async () => {
     </button>
 
     <div class="hero__scroll" aria-hidden="true">
-      <span class="hero__scroll-mouse">
-        <span class="hero__scroll-wheel"></span>
-      </span>
-      <span class="hero__scroll-chevrons">
-        <span class="hero__scroll-chevron"></span>
-        <span class="hero__scroll-chevron"></span>
-      </span>
+      <span class="hero__scroll-chevron"></span>
+      <span class="hero__scroll-chevron"></span>
+      <span class="hero__scroll-chevron"></span>
     </div>
   </section>
 </template>
@@ -117,33 +113,15 @@ onMounted(async () => {
   }
 }
 
-@keyframes scroll-wheel {
-  0% {
-    transform: translate(-50%, 0) scaleY(1);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  60% {
-    transform: translate(-50%, 0.75rem) scaleY(0.6);
-    opacity: 0;
-  }
-  100% {
-    transform: translate(-50%, 0.75rem) scaleY(0.6);
-    opacity: 0;
-  }
-}
-
 @keyframes scroll-chevron {
   0%,
   100% {
-    opacity: 0;
-    transform: translateY(-0.25rem) rotate(45deg);
+    opacity: 0.15;
+    transform: translateY(-0.2rem) rotate(45deg);
   }
-  50% {
+  40% {
     opacity: 1;
-    transform: translateY(0.25rem) rotate(45deg);
+    transform: translateY(0.2rem) rotate(45deg);
   }
 }
 
@@ -156,6 +134,8 @@ onMounted(async () => {
   width: 100%;
   padding: 4rem 2rem 6rem;
   position: relative;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
   z-index: 10;
   gap: 2rem;
 
@@ -292,47 +272,26 @@ onMounted(async () => {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.1rem;
     pointer-events: none;
-    opacity: 0.5;
-  }
-
-  .hero__scroll-mouse {
-    position: relative;
-    width: 1.5rem;
-    height: 2.4rem;
-    border: 0.125rem solid v.$on-surface-variant;
-    border-radius: 1rem;
-  }
-
-  .hero__scroll-wheel {
-    position: absolute;
-    top: 0.45rem;
-    left: 50%;
-    width: 0.2rem;
-    height: 0.5rem;
-    border-radius: 0.1rem;
-    background: v.$gradient-pink-orange;
-    transform-origin: top;
-    animation: scroll-wheel 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-  }
-
-  .hero__scroll-chevrons {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    opacity: 0.8;
   }
 
   .hero__scroll-chevron {
-    width: 0.5rem;
-    height: 0.5rem;
-    margin-top: -0.15rem;
-    border-right: 0.125rem solid v.$pink;
-    border-bottom: 0.125rem solid v.$orange;
-    animation: scroll-chevron 1.8s ease-in-out infinite;
+    width: 0.85rem;
+    height: 0.85rem;
+    margin-top: -0.35rem;
+    border-right: 0.15rem solid v.$pink;
+    border-bottom: 0.15rem solid v.$orange;
+    border-radius: 0 0 0.15rem 0;
+    animation: scroll-chevron 1.6s ease-in-out infinite;
 
     &:nth-child(2) {
-      animation-delay: 0.2s;
+      animation-delay: 0.18s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.36s;
     }
   }
 
@@ -345,12 +304,8 @@ onMounted(async () => {
   .hero__contact {
     animation: none;
   }
-  .hero__scroll-wheel,
   .hero__scroll-chevron {
     animation: none;
-  }
-
-  .hero__scroll-chevron {
     opacity: 1;
     transform: rotate(45deg);
   }
