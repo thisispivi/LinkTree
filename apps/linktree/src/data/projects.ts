@@ -25,31 +25,27 @@ export type Projects = Project[];
 export const projects: Project[] = [
   {
     url: "https://map.pivi.dev/",
-    imageUrl:
-      "https://pivi-travel-map.b-cdn.net/LinkTree/Projects/TravelMap_small.png",
+    imageUrl: "/projects/TravelMap.webp",
     key: "travelMap",
     pillKeys: [CategoryType.PROJECTS],
     githubUrl: "https://github.com/thisispivi/TravelMap",
   },
   {
     url: "https://thisispivi.github.io/BoardGamesTracker/",
-    imageUrl:
-      "https://pivi-travel-map.b-cdn.net/LinkTree/Projects/BoardGamesTracker_small.png",
+    imageUrl: "/projects/BoardGamesTracker.webp",
     key: "boardGamesTracker",
     pillKeys: [CategoryType.PROJECTS, CategoryType.AI_GENERATED],
     githubUrl: "https://demo.boardgames.pivi.dev/",
   },
   {
     url: "https://app.syrto.ai/",
-    imageUrl:
-      "https://pivi-travel-map.b-cdn.net/LinkTree/Projects/Syrto_small.png",
+    imageUrl: "/projects/Syrto.webp",
     key: "syrto",
     pillKeys: [CategoryType.WORK],
   },
   {
     url: "https://carsmanager.pivi.dev/",
-    imageUrl:
-      "https://pivi-travel-map.b-cdn.net/LinkTree/Projects/CarsManager_small.png",
+    imageUrl: "/projects/CarsManager.webp",
     key: "carsManager",
     pillKeys: [
       CategoryType.PROJECTS,
@@ -60,32 +56,28 @@ export const projects: Project[] = [
   },
   {
     url: "https://tennisdle.pivi.dev/",
-    imageUrl:
-      "https://pivi-travel-map.b-cdn.net/LinkTree/Projects/Tennisdle_small.png",
+    imageUrl: "/projects/Tennisdle.webp",
     key: "tennisdle",
     pillKeys: [CategoryType.PROJECTS, CategoryType.DEPRECATED],
     githubUrl: "https://github.com/thisispivi/Tennisdle",
   },
   {
     url: "https://resume.pivi.dev/",
-    imageUrl:
-      "https://pivi-travel-map.b-cdn.net/LinkTree/Projects/Resume_small.png",
+    imageUrl: "/projects/Resume.webp",
     key: "resume",
     pillKeys: [CategoryType.PROJECTS, CategoryType.AI_GENERATED],
     githubUrl: "https://github.com/thisispivi/Resume",
   },
   {
     url: "https://github.com/thisispivi/JellyfinSleepGuard",
-    imageUrl:
-      "https://pivi-travel-map.b-cdn.net/LinkTree/Projects/JellyfinSleepGuard_small.png",
+    imageUrl: "/projects/JellyfinSleepGuard.webp",
     key: "jellyfinSleepGuard",
     pillKeys: [CategoryType.PROJECTS, CategoryType.AI_GENERATED],
     githubUrl: "https://github.com/thisispivi/JellyfinSleepGuard",
   },
   {
     url: "https://linktree.pivi.dev/",
-    imageUrl:
-      "https://pivi-travel-map.b-cdn.net/LinkTree/Projects/Linktree_small.png",
+    imageUrl: "/projects/Linktree.webp",
     key: "linktree",
     pillKeys: [CategoryType.PROJECTS],
     githubUrl: "https://github.com/thisispivi/LinkTree",
