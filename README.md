@@ -1,5 +1,5 @@
 <div align="center">
-  <img alt="LinkTree logo" src="./logos/Logo.png" height="75">
+  <img alt="LinkTree banner" src="./logos/readme-banner.png" width="100%">
 </div>
 
 # [LinkTree](https://linktree.pivi.dev/)
