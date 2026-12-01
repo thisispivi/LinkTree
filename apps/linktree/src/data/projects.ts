@@ -2,12 +2,14 @@ export enum CategoryType {
   WORK = "work",
   PROJECTS = "projects",
   AI_GENERATED = "aiGenerated",
+  DEPRECATED = "deprecated",
 }
 
 export const CategoryColor: Record<CategoryType, string> = {
   [CategoryType.WORK]: "#ee548c",
   [CategoryType.PROJECTS]: "#fc8b59",
   [CategoryType.AI_GENERATED]: "#4ade80",
+  [CategoryType.DEPRECATED]: "#9ca3af",
 };
 
 export interface Project {
@@ -49,7 +51,11 @@ export const projects: Project[] = [
     imageUrl:
       "https://pivi-travel-map.b-cdn.net/LinkTree/Projects/CarsManager_small.png",
     key: "carsManager",
-    pillKeys: [CategoryType.PROJECTS, CategoryType.AI_GENERATED],
+    pillKeys: [
+      CategoryType.PROJECTS,
+      CategoryType.AI_GENERATED,
+      CategoryType.DEPRECATED,
+    ],
     githubUrl: "https://github.com/thisispivi/CarsManager",
   },
   {
@@ -57,7 +63,7 @@ export const projects: Project[] = [
     imageUrl:
       "https://pivi-travel-map.b-cdn.net/LinkTree/Projects/Tennisdle_small.png",
     key: "tennisdle",
-    pillKeys: [CategoryType.PROJECTS],
+    pillKeys: [CategoryType.PROJECTS, CategoryType.DEPRECATED],
     githubUrl: "https://github.com/thisispivi/Tennisdle",
   },
   {
