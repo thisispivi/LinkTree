@@ -89,8 +89,8 @@ export const projects: Project[] = [
     categories: ["work"],
     logo: logo("Syrto"),
     colors: {
-      primary: "#3442ff",
-      background: [],
+      primary: "#00acfc",
+      background: ["#00acfc", "#1b4dd8", "#5ee0ff"],
     },
     stack: [],
     screens: [
