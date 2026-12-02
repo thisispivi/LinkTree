@@ -193,12 +193,12 @@ onMounted(() => {
   mm.add(
     {
       desktop: "(min-width: 64rem)",
-      reduce: "(prefers-reduced-motion: reduce)",
+      animate: "(prefers-reduced-motion: no-preference)",
       hover: "(hover: hover) and (pointer: fine)",
     },
     ({ conditions }) => {
-      const { desktop, reduce, hover } = conditions ?? {};
-      motion = !reduce;
+      const { desktop, animate, hover } = conditions ?? {};
+      motion = Boolean(animate);
 
       if (desktop) {
         const current = slides[active.value];
