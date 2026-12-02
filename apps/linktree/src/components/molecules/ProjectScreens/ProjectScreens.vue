@@ -47,7 +47,7 @@ const background = computed(() =>
       ]"
       :style="s.kind === 'widget' ? { '--w': s.width } : undefined"
       :src="s.src"
-      :srcset="`${s.src.replace('.webp', '-sm.webp')} ${s.width / 2}w, ${s.src} ${s.width}w`"
+      :srcset="`${s.src.replace('.webp', '-sm.webp')} ${Math.round(s.width / 2)}w, ${s.src} ${s.width}w`"
       :sizes="sizes[s.kind]"
       :data-depth="0.4 + i * 0.5"
       alt=""
