@@ -81,8 +81,14 @@ function choose(next: Locale) {
     }
   }
 
-  &:has(:popover-open) .select-language__chevron {
-    rotate: 90deg;
+  &:has(.select-language__menu:popover-open) {
+    .select-language__chevron {
+      rotate: 90deg;
+    }
+
+    :deep(.tooltip__bubble) {
+      display: none;
+    }
   }
 
   .select-language__menu {

@@ -13,6 +13,11 @@ const hide = () => bubble.value?.hidePopover();
 function showOnHover(event: PointerEvent) {
   if (event.pointerType === "mouse") show();
 }
+
+function showOnKeyboardFocus(event: FocusEvent) {
+  if (event.target instanceof Element && event.target.matches(":focus-visible"))
+    show();
+}
 </script>
 
 <template>
@@ -21,7 +26,7 @@ function showOnHover(event: PointerEvent) {
     :style="{ anchorName: anchor }"
     @pointerenter="showOnHover"
     @pointerleave="hide"
-    @focusin="show"
+    @focusin="showOnKeyboardFocus"
     @focusout="hide"
   >
     <slot />
@@ -45,9 +50,11 @@ function showOnHover(event: PointerEvent) {
     position-try-fallbacks:
       flip-block,
       bottom span-left,
-      bottom span-right;
+      top span-left,
+      bottom span-right,
+      top span-right;
     inset: auto;
-    margin: 0.5rem 0 0;
+    margin: 0.5rem 0;
     padding: 0.35rem 0.7rem;
     border: 0;
     border-radius: 0.5rem;
