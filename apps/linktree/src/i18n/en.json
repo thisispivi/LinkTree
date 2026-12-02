@@ -24,47 +24,47 @@
     "items": {
       "travelMap": {
         "title": "Travel Map",
-        "description": "A self-hosted travel archive with an interactive map, photo and video galleries for each place, and a local editor for trips and places."
+        "description": "A self-hosted travel archive built around an interactive world map. Each trip has its route, its transport legs, and photo and video galleries. A local editor manages trips and places, and the site adds statistics, a timeline, and a passport page."
       },
       "boardGamesTracker": {
         "title": "Board Games Tracker",
-        "description": "A self-hosted app for a board game collection: wishlist, prices, ratings, statistics, and a picker for game night."
+        "description": "A self-hosted app for a board game collection and wishlist. It keeps a rating, notes, and a price for every game, and imports games from BoardGameGeek. A picker suggests what to play for the players and time available."
       },
       "syrto": {
         "title": "Syrto Next",
-        "description": "A financial data platform for analysts and M&A teams, with statements, ratios, ownership, scores, and AI reports on over a million Italian companies."
+        "description": "A financial data platform for analysts, consultants, and M&A teams. It covers over a million Italian companies. It offers standardised statements, more than 80 ratios, ownership data, proprietary scores, and forecasts. AI reports and target lists turn the data into ready-made analysis."
       },
       "jellyfinSleepGuard": {
         "title": "Jellyfin Sleep Guard",
-        "description": "A Jellyfin plugin that pauses or stops playback after a set time or number of episodes in a row, with an optional \"Are you still watching?\" prompt."
+        "description": "A Jellyfin plugin that stops episodes from autoplaying all night. It pauses or stops playback after a set time or number of episodes in a row. An optional \"Are you still watching?\" prompt appears in Jellyfin Web, with its own look and colours."
       },
       "widgets": {
         "title": "Pivi Widgets",
-        "description": "Android home screen widgets for clock, weather, calendar, activity, and Philips Hue lights, each with its own style, plus a combined dashboard."
+        "description": "Android home screen widgets for clock, weather, calendar, activity, and Philips Hue lights. They come as one combined dashboard or as separate widgets. Each copy has its own theme, colours, layout, and fonts."
       },
       "dailyLog": {
         "title": "DailyLog",
-        "description": "A private journal for meals, training, sleep, and body weight, with charts and PDF and Excel exports."
+        "description": "A private journal for meals, training, sleep, and body weight. Each record takes a few taps, now or for a past day. Reports show trends in charts and export any period to PDF or Excel."
       },
       "music": {
         "title": "Music",
-        "description": "A static site for a series of Spotify playlists, with covers, tracklists, the Spotify player, statistics, and a release timeline."
+        "description": "A static site for a series of Spotify playlists. Each issue has its cover, its tracklist, and the Spotify player. Statistics show the top artists, the repeated tracks, and a timeline of releases and pauses."
       },
       "linktree": {
         "title": "Linktree",
-        "description": "This site: links to my profiles and a selection of my projects."
+        "description": "This site. It collects links to my profiles, my resume, and a way to contact me. It also presents a selection of my projects, with screenshots and links."
       },
       "resume": {
         "title": "Resume Builder",
-        "description": "A resume builder with a live A4 preview, 15 templates, Europass sections, and PDF export. Everything stays in the browser."
+        "description": "A resume builder with inline editing next to a live A4 preview. It offers 15 templates, 55 palettes, 22 fonts, and Europass sections. The resume exports to PDF, and everything stays in the browser."
       },
       "tennisdle": {
         "title": "Tennisdle",
-        "description": "A daily guessing game about the ATP or WTA player of the day, with clues on age, height, titles, and playing style."
+        "description": "A daily guessing game for tennis fans. Each day brings a new ATP player and a new WTA player to find. The clues cover country, age, height, playing style, and titles won."
       },
       "carsManager": {
         "title": "Cars Manager",
-        "description": "An app that tracks fuel, maintenance, insurance, road tax, fines, and deadlines for each vehicle, with data kept on the device."
+        "description": "An app that tracks the costs of each vehicle: fuel, maintenance, insurance, road tax, and fines. It sends reminders before deadlines and shows spending in charts. The data stays on the device."
       }
     }
   },
