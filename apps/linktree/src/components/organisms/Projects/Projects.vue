@@ -117,13 +117,14 @@ function revealText(chapter: Element) {
   const title = chapter.querySelector(".chapter__title");
   if (!text || !title) return;
   const split = SplitText.create(title, { type: "words,chars", mask: "words" });
+  gsap.set(split.masks, { paddingBottom: "0.2em", marginBottom: "-0.2em" });
   revealEachTime(
     text,
     "top 80%",
     gsap
       .timeline({ paused: true })
       .from(split.chars, {
-        yPercent: 110,
+        yPercent: 130,
         stagger: 0.015,
         duration: 0.6,
         ease: "power3.out",
