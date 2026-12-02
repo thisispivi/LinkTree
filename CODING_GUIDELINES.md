@@ -83,7 +83,7 @@ Each layer may import only from the layers below it.
   deleted **(lint)**. Dynamic keys are allowed only under `projects.items`,
   `categories`, and `socials`, which mirror `src/data`.
 - Keys are camelCase and grouped by section: `hero`, `socials`, `language`,
-  `projects`, `categories`.
+  `backToTop`, `projects`, `categories`.
 - Switch language only with `setLocale`, which also updates `<html lang>` and
   remembers the choice.
 

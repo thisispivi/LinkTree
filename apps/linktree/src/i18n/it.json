@@ -16,6 +16,9 @@
   "language": {
     "label": "Cambia lingua"
   },
+  "backToTop": {
+    "label": "Torna su"
+  },
   "projects": {
     "title": "Progetti selezionati",
     "nav": "Vai a un progetto",
