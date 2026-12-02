@@ -24,47 +24,47 @@
     "items": {
       "travelMap": {
         "title": "Travel Map",
-        "description": "Un archivio di viaggi self-hosted con una mappa interattiva, gallerie di foto e video per ogni luogo e un editor locale per viaggi e luoghi."
+        "description": "Un archivio di viaggi self-hosted costruito intorno a una mappa del mondo interattiva. Ogni viaggio ha il suo percorso, i mezzi di trasporto e gallerie di foto e video. Un editor locale gestisce viaggi e luoghi, e il sito aggiunge statistiche, una cronologia e un passaporto."
       },
       "boardGamesTracker": {
         "title": "Board Games Tracker",
-        "description": "Un'app self-hosted per una collezione di giochi da tavolo: lista dei desideri, prezzi, valutazioni, statistiche e un aiuto per scegliere a cosa giocare."
+        "description": "Un'app self-hosted per una collezione di giochi da tavolo e una lista dei desideri. Per ogni gioco salva valutazione, note e prezzo, e importa i giochi da BoardGameGeek. Un aiuto alla scelta propone a cosa giocare in base ai giocatori e al tempo disponibile."
       },
       "syrto": {
         "title": "Syrto Next",
-        "description": "Una piattaforma di dati finanziari per analisti e team M&A, con bilanci, indici, assetti proprietari, score e report AI su oltre un milione di aziende italiane."
+        "description": "Una piattaforma di dati finanziari per analisti, consulenti e team M&A. Copre oltre un milione di aziende italiane. Offre bilanci riclassificati, più di 80 indici, assetti proprietari, score e previsioni. Report AI e liste di target trasformano i dati in analisi pronte all'uso."
       },
       "jellyfinSleepGuard": {
         "title": "Jellyfin Sleep Guard",
-        "description": "Un plugin per Jellyfin che mette in pausa o interrompe la riproduzione dopo un tempo o un numero di episodi consecutivi configurabili, con un avviso opzionale «Stai ancora guardando?»."
+        "description": "Un plugin per Jellyfin che impedisce agli episodi di andare avanti tutta la notte. Mette in pausa o interrompe la riproduzione dopo un tempo o un numero di episodi consecutivi configurabili. In Jellyfin Web può comparire l'avviso «Stai ancora guardando?», con aspetto e colori personalizzabili."
       },
       "widgets": {
         "title": "Pivi Widgets",
-        "description": "Widget per la schermata home di Android con orologio, meteo, calendario, attività e luci Philips Hue, ognuno con il suo stile, più un'unica dashboard."
+        "description": "Widget per la schermata home di Android con orologio, meteo, calendario, attività e luci Philips Hue. Sono disponibili come un'unica dashboard o come widget separati. Ogni copia ha il suo tema, i suoi colori, il suo layout e i suoi font."
       },
       "dailyLog": {
         "title": "DailyLog",
-        "description": "Un diario privato per pasti, allenamenti, sonno e peso, con grafici ed esportazione in PDF ed Excel."
+        "description": "Un diario privato per pasti, allenamenti, sonno e peso. Ogni voce si aggiunge in pochi tocchi, subito o per un giorno passato. I report mostrano l'andamento con grafici ed esportano qualsiasi periodo in PDF o Excel."
       },
       "music": {
         "title": "Music",
-        "description": "Un sito statico per una serie di playlist Spotify, con copertine, tracklist, il player di Spotify, statistiche e la cronologia delle uscite."
+        "description": "Un sito statico per una serie di playlist Spotify. Ogni uscita ha la sua copertina, la tracklist e il player di Spotify. Le statistiche mostrano gli artisti più presenti, i brani ripetuti e la cronologia di uscite e pause."
       },
       "linktree": {
         "title": "Linktree",
-        "description": "Questo sito: i link ai miei profili e una selezione dei miei progetti."
+        "description": "Questo sito. Raccoglie i link ai miei profili, il mio curriculum e un modo per contattarmi. Presenta anche una selezione dei miei progetti, con screenshot e link."
       },
       "resume": {
         "title": "Resume Builder",
-        "description": "Un editor di curriculum con anteprima A4 in tempo reale, 15 template, sezioni Europass ed esportazione in PDF. Tutto resta nel browser."
+        "description": "Un editor di curriculum con modifica diretta accanto a un'anteprima A4 in tempo reale. Offre 15 template, 55 palette, 22 font e le sezioni Europass. Il curriculum si esporta in PDF e tutto resta nel browser."
       },
       "tennisdle": {
         "title": "Tennisdle",
-        "description": "Un gioco quotidiano per indovinare il tennista ATP o la tennista WTA del giorno da indizi su età, altezza, titoli e stile di gioco."
+        "description": "Un gioco quotidiano per gli appassionati di tennis. Ogni giorno ci sono un nuovo tennista ATP e una nuova tennista WTA da indovinare. Gli indizi riguardano nazionalità, età, altezza, stile di gioco e titoli vinti."
       },
       "carsManager": {
         "title": "Cars Manager",
-        "description": "Un'app che tiene traccia di rifornimenti, manutenzione, assicurazione, bollo, multe e scadenze di ogni veicolo, con i dati salvati sul dispositivo."
+        "description": "Un'app che tiene traccia dei costi di ogni veicolo: rifornimenti, manutenzione, assicurazione, bollo e multe. Invia promemoria prima delle scadenze e mostra le spese con grafici. I dati restano sul dispositivo."
       }
     }
   },
