@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from "vue";
+import { onMounted, onUnmounted, useTemplateRef } from "vue";
 
 interface BubbleConfig {
   relX: number;
@@ -104,7 +104,7 @@ const TARGET_FPS = 30;
 const FRAME_INTERVAL = 1000 / TARGET_FPS;
 const TWO_PI = Math.PI * 2;
 
-const canvasRef = ref<HTMLCanvasElement | null>(null);
+const canvasRef = useTemplateRef<HTMLCanvasElement>("canvas");
 let ctx: CanvasRenderingContext2D | null = null;
 let animationId = 0;
 let resizeObserver: ResizeObserver | null = null;
@@ -234,10 +234,10 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <canvas ref="canvasRef" class="bubble-background" aria-hidden="true" />
+  <canvas ref="canvas" class="bubble-background" aria-hidden="true" />
 </template>
 
-<style scoped>
+<style lang="scss" scoped>
 .bubble-background {
   position: fixed;
   inset: 0;

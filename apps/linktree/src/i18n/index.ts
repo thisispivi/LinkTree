@@ -1,17 +1,33 @@
 import { createI18n } from "vue-i18n";
 
-import * as en from "./locales/en/index";
-import * as it from "./locales/it/index";
+import en from "./en.json";
+import it from "./it.json";
 
-const i18n = createI18n({
-  availableLocales: ["en", "it"],
+export type Locale = "en" | "it";
+
+export const locales: Record<Locale, string> = {
+  en: "English",
+  it: "Italiano",
+};
+
+const isLocale = (value: string | null): value is Locale =>
+  value !== null && Object.hasOwn(locales, value);
+
+const stored = localStorage.getItem("locale");
+
+const i18n = createI18n<[typeof en], Locale, false>({
+  legacy: false,
+  locale: isLocale(stored) ? stored : "en",
   fallbackLocale: "en",
-  inheritLocale: true,
-  globalInjection: true,
-  messages: {
-    en: en.default.common,
-    it: it.default.common,
-  },
+  messages: { en, it },
 });
+
+export function setLocale(locale: Locale): void {
+  i18n.global.locale.value = locale;
+  localStorage.setItem("locale", locale);
+  document.documentElement.lang = locale;
+}
+
+setLocale(i18n.global.locale.value);
 
 export default i18n;

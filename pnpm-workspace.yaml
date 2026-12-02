@@ -18,6 +18,10 @@ allowBuilds:
 overrides:
   # GHSA-ghv9-86vm-4v8m: ESLint still asks for cross-spawn 7.0.
   "cross-spawn@>=7.0.0 <7.1.0": ^7.1.2
+  # GHSA-3g3m-2fjr-6pw4, GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4: the vue-i18n
+  # ESLint plugin still asks for glob 10. It only calls globSync, which glob 14
+  # keeps. Drop this once the plugin moves to glob 14.
+  "@intlify/eslint-plugin-vue-i18n>glob": ^14.0.7
 
 auditConfig:
   ignoreGhsas:

@@ -8,21 +8,21 @@ A personal portfolio and link page built with Vue 3, TypeScript, and GSAP. It
 has a dark theme with gradient accents, project cards that tilt in 3D under the
 pointer, scroll-triggered animations, and English and Italian translations.
 
-![Vue.js](https://img.shields.io/badge/vue.js-%2335495e.svg?style=for-the-badge&logo=vuedotjs&logoColor=%234FC08D) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![Vue Router](https://img.shields.io/badge/vue_router-4FC08D.svg?style=for-the-badge&logo=vuedotjs&logoColor=white) ![Vue I18n](https://img.shields.io/badge/vue_i18n-41B883.svg?style=for-the-badge&logo=vuedotjs&logoColor=white) ![GSAP](https://img.shields.io/badge/gsap-0AE448.svg?style=for-the-badge&logo=greensock&logoColor=black) ![Sass](https://img.shields.io/badge/sass-CC6699.svg?style=for-the-badge&logo=sass&logoColor=white) ![ESLint](https://img.shields.io/badge/eslint-4B3263.svg?style=for-the-badge&logo=eslint&logoColor=white) ![Prettier](https://img.shields.io/badge/prettier-F7B93E.svg?style=for-the-badge&logo=prettier&logoColor=black) ![Knip](https://img.shields.io/badge/knip-F56E0F.svg?style=for-the-badge) ![Husky](https://img.shields.io/badge/husky-42B983.svg?style=for-the-badge) ![pnpm](https://img.shields.io/badge/pnpm-%23F69220.svg?style=for-the-badge&logo=pnpm&logoColor=white) ![Node.js](https://img.shields.io/badge/node.js-6DA55F.svg?style=for-the-badge&logo=node.js&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/github_actions-2088FF.svg?style=for-the-badge&logo=githubactions&logoColor=white) ![GitHub Pages](https://img.shields.io/badge/github_pages-222222.svg?style=for-the-badge&logo=github&logoColor=white)
+![Vue.js](https://img.shields.io/badge/vue.js-%2335495e.svg?style=for-the-badge&logo=vuedotjs&logoColor=%234FC08D) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![Vue I18n](https://img.shields.io/badge/vue_i18n-41B883.svg?style=for-the-badge&logo=vuedotjs&logoColor=white) ![GSAP](https://img.shields.io/badge/gsap-0AE448.svg?style=for-the-badge&logo=greensock&logoColor=black) ![Sass](https://img.shields.io/badge/sass-CC6699.svg?style=for-the-badge&logo=sass&logoColor=white) ![ESLint](https://img.shields.io/badge/eslint-4B3263.svg?style=for-the-badge&logo=eslint&logoColor=white) ![Prettier](https://img.shields.io/badge/prettier-F7B93E.svg?style=for-the-badge&logo=prettier&logoColor=black) ![Knip](https://img.shields.io/badge/knip-F56E0F.svg?style=for-the-badge) ![Husky](https://img.shields.io/badge/husky-42B983.svg?style=for-the-badge) ![pnpm](https://img.shields.io/badge/pnpm-%23F69220.svg?style=for-the-badge&logo=pnpm&logoColor=white) ![Node.js](https://img.shields.io/badge/node.js-6DA55F.svg?style=for-the-badge&logo=node.js&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/github_actions-2088FF.svg?style=for-the-badge&logo=githubactions&logoColor=white) ![GitHub Pages](https://img.shields.io/badge/github_pages-222222.svg?style=for-the-badge&logo=github&logoColor=white)
 
 The site is live at <https://linktree.pivi.dev/>.
 
 ## Tech Stack
 
-- **Framework**: Vue 3 (Composition API and `<script setup>`) with Vue Router.
+- **Framework**: Vue 3 (Composition API and `<script setup>`).
 - **Language**: TypeScript.
 - **Styling**: SCSS with design tokens (variables and mixins).
-- **Animations**: GSAP and ScrollTrigger.
-- **Tooltips**: floating-vue.
-- **Fonts**: Plus Jakarta Sans (body) and Playfair Display (headings).
+- **Animations**: GSAP (ScrollTrigger, SplitText) and CSS.
+- **Font**: Plus Jakarta Sans.
 - **i18n**: vue-i18n (English and Italian).
 - **Build and hosting**: Vite, pnpm, and GitHub Pages, deployed by GitHub Actions.
-- **Quality**: ESLint, Prettier, Knip, and Husky.
+- **Quality**: ESLint (with vue-i18n and accessibility plugins), Stylelint, Prettier,
+  vue-tsc, Knip, and Husky.
 
 ## Features
 
@@ -33,18 +33,20 @@ The site is live at <https://linktree.pivi.dev/>.
 
 ### Social links
 
-- Buttons for the resume, GitHub, Instagram, LinkedIn, X, and YouTube.
-- The resume button opens the PDF from `resume/` in the current language.
+- Links to the resume, GitHub, Instagram, LinkedIn, X, and YouTube, listed in
+  `apps/linktree/src/data/links.ts`.
+- The resume link opens the PDF from `resume/` in the current language.
 
 ### Project showcase
 
-- A "Selected Work" section with one card per project defined in
+- A "Selected Work" section with one chapter per project defined in
   `apps/linktree/src/data/projects.ts`.
-- Each card has an image, a title, a description that expands with More and
-  collapses with Less, category pills (Work, Projects, AI Generated, Deprecated), and a
-  GitHub button when the project has a repository link.
-- Clicking a card opens the project. Cards fade in on scroll and tilt toward
-  the pointer.
+- On desktop the project screens sit in a sticky frame that changes as each
+  chapter scrolls into view, and they follow the pointer. On mobile each
+  chapter shows its own screens.
+- Each chapter has a title, a description, category pills (Work, Projects, AI
+  Generated, Deprecated), the tech stack, and links to the live site and the
+  source.
 
 ### Language switch
 
@@ -139,24 +141,22 @@ the site to GitHub Pages. Dependabot alerts and security updates are on; the
 │       └── src/
 │           ├── assets/     # SVG icons and flag images
 │           ├── components/ # Atomic design (atoms → molecules → organisms → templates → pages)
-│           ├── data/       # Project data definitions
-│           ├── i18n/       # Locale files (en, it)
-│           ├── styles/     # SCSS variables, mixins, global styles
-│           ├── utils/      # Small helpers (external links)
-│           └── router.ts   # Vue Router config
+│           ├── data/       # Projects and links shown on the page
+│           ├── i18n/       # en.json, it.json, and the vue-i18n setup
+│           ├── styles/     # SCSS tokens, mixins, global styles
+│           └── main.ts     # Mounts the Home page
 ├── logos/                  # Brand assets
 └── resume/                 # Resume PDFs (EN, IT) linked from the page
 ```
 
 ## Credits
 
-- The fonts are [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans)
-  and [Playfair Display](https://fonts.google.com/specimen/Playfair+Display),
+- The font is [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans),
   served by Google Fonts under the
   [SIL Open Font License](https://openfontlicense.org/).
 - Animations use [GSAP](https://gsap.com/) and its ScrollTrigger plugin, under
   the [GSAP standard license](https://gsap.com/standard-license/).
-- GitHub, Instagram, LinkedIn, X, YouTube, and Facebook logos are trademarks of
+- GitHub, Instagram, LinkedIn, X, and YouTube logos are trademarks of
   their owners.
 - Project images are hosted on [Bunny CDN](https://bunny.net/).
 

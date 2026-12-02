@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
 cd "$(dirname "$0")/../apps/linktree"
 
-npx tsc --noEmit
-npx lint-staged --max-arg-length 7000
+pnpm exec vue-tsc -b
+pnpm exec lint-staged

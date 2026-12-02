@@ -1,49 +1,40 @@
 <script setup lang="ts">
-import gsap from "gsap";
-import { nextTick, onMounted } from "vue";
+import { BubbleBackground } from "@/components/atoms";
+import { SelectLanguage } from "@/components/molecules";
+import { Footer } from "@/components/organisms";
 
-import { Projects as ProjectType } from "../../../data/projects";
-import { SelectLanguage } from "../../molecules";
-import { Footer, Header, Projects } from "../../organisms";
-
-defineProps({
-  projects: { type: Array as () => ProjectType, required: true },
-});
-
-onMounted(async () => {
-  await nextTick();
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  gsap.fromTo(
-    ".lang-selector",
-    { opacity: 0 },
-    { opacity: 1, duration: 0.6, delay: 2, ease: "power2.out" }
-  );
-});
+defineSlots<{ default(): unknown }>();
 </script>
 
 <template>
-  <div class="base">
-    <div class="lang-selector">
-      <SelectLanguage />
-    </div>
-
-    <Header />
-    <Projects :projects />
-
-    <Footer />
-  </div>
+  <BubbleBackground />
+  <SelectLanguage class="base__language" />
+  <main class="base__content">
+    <slot />
+  </main>
+  <Footer class="base__content" />
 </template>
 
 <style lang="scss" scoped>
-.lang-selector {
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.base__language {
   position: absolute;
   top: 1.25rem;
   right: 1.25rem;
   z-index: 100;
 
   @media (prefers-reduced-motion: no-preference) {
-    opacity: 0;
+    animation: fade-in 0.6s 2s ease-out both;
   }
+}
+
+.base__content {
+  position: relative;
+  z-index: 1;
 }
 </style>

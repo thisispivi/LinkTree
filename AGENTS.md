@@ -12,8 +12,11 @@ copy rules into them.
 
 - `apps/linktree/` is the Vue 3 app. Run `pnpm` commands from the repository root.
 - `apps/linktree/src/components/` follows Atomic Design: `atoms`, `molecules`,
-  `organisms`, `templates`, `pages`.
-- `apps/linktree/src/data/` holds the links and projects shown on the page.
+  `organisms`, `templates`, `pages`. `CODING_GUIDELINES.md` says what each
+  layer may hold and import.
+- `apps/linktree/src/data/` holds the links (`links.ts`) and projects
+  (`projects.ts`) shown on the page.
+- `apps/linktree/src/i18n/` holds `en.json` and `it.json`.
 - `logos/` holds brand source files; `resume/` the PDFs linked from the page.
 
 ## Required verification
@@ -23,6 +26,27 @@ From the repository root, every change must pass:
 ```bash
 pnpm lint && pnpm knip && pnpm build && pnpm audit --audit-level=moderate
 ```
+
+`pnpm lint` runs ESLint, Stylelint, and Prettier, `pnpm build` runs `vue-tsc` first. Fix
+what they report; never silence a rule inline or skip the hook.
+
+A change the page can show (markup, styles, animation, copy) is not done until
+you have looked at it in a browser at desktop and mobile widths, in English and
+Italian, and the console has no errors.
+
+## Common tasks
+
+- **Add a project**: an entry in `src/data/projects.ts`, its logo and screens
+  (each with a `-sm` half-width copy) in `public/projects/<Name>/`, and
+  `projects.items.<key>` in both locale files. The types fail until all three
+  exist.
+- **Add a social link**: an entry in `src/data/links.ts`, its icon in
+  `src/assets/icons/` exported from `src/assets/index.ts`, and
+  `socials.<key>` in both locale files.
+- **Add a string**: the key in `en.json` and `it.json` in the same change.
+- **Update dependencies**: `pnpm update:packages` from the root, `pnpm install`, then the
+  full verification. TypeScript stays on its current major until
+  typescript-eslint supports the next one.
 
 ## Versioning and releases
 

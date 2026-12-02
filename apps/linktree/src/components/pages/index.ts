@@ -1,3 +1,1 @@
-import Home from "./Home/Home.vue";
-
-export { Home };
+export { default as Home } from "./Home/Home.vue";

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 
-import type { Project } from "../../../data/projects";
+import type { Project, ScreenKind } from "@/data/projects";
 
 const { project } = defineProps<{ project: Project }>();
 
@@ -13,10 +13,10 @@ const mode = computed(() => {
   return kinds.includes("phone") ? "mixed" : "desktops";
 });
 
-const sizes = {
-  desktop: "(max-width: 1023px) 75vw, 40vw",
-  phone: "(max-width: 1023px) 30vw, 15vw",
-  widget: "(max-width: 1023px) 35vw, 18vw",
+const sizes: Record<ScreenKind, string> = {
+  desktop: "(width < 64rem) 75vw, 40vw",
+  phone: "(width < 64rem) 30vw, 15vw",
+  widget: "(width < 64rem) 35vw, 18vw",
 };
 
 const spots = ["85% 10%", "10% 90%", "15% 15%", "90% 85%"];
@@ -58,8 +58,6 @@ const background = computed(() =>
 </template>
 
 <style lang="scss" scoped>
-@use "../../../styles/variables.scss" as v;
-
 .screens {
   position: absolute;
   inset: 0;
@@ -80,7 +78,7 @@ const background = computed(() =>
     object-fit: cover;
     object-position: top left;
     border-radius: 0.75rem;
-    box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.45);
+    box-shadow: 0 1.2rem 3rem rgba(v.$shadow, 0.45);
     user-select: none;
 
     &--desktop {
