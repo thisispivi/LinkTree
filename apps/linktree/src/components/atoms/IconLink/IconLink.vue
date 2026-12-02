@@ -8,7 +8,6 @@ defineSlots<{ default(): unknown }>();
     class="icon-link"
     :href
     :aria-label="label"
-    :title="label"
     target="_blank"
     rel="noopener noreferrer"
   >

@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
 
+import { Tooltip } from "@/components/atoms";
 import { ProjectChapter, ProjectScreens } from "@/components/molecules";
 import { projects } from "@/data/projects";
 
@@ -241,17 +242,21 @@ onBeforeUnmount(() => mm?.revert());
           </div>
         </div>
         <nav class="projects__dots" :aria-label="$t('projects.nav')">
-          <button
+          <Tooltip
             v-for="(project, i) in projects"
             :key="project.key"
-            type="button"
-            class="projects__dot"
-            :class="{ 'projects__dot--active': active === i }"
-            :style="{ '--dot': project.colors.primary }"
-            :aria-label="$t(`projects.items.${project.key}.title`)"
-            :aria-current="active === i"
-            @click="goTo(i)"
-          ></button>
+            :text="$t(`projects.items.${project.key}.title`)"
+          >
+            <button
+              type="button"
+              class="projects__dot"
+              :class="{ 'projects__dot--active': active === i }"
+              :style="{ '--dot': project.colors.primary }"
+              :aria-label="$t(`projects.items.${project.key}.title`)"
+              :aria-current="active === i"
+              @click="goTo(i)"
+            ></button>
+          </Tooltip>
         </nav>
       </div>
     </div>
