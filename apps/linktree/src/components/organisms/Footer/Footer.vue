@@ -30,7 +30,7 @@ const year = new Date().getFullYear();
   flex-direction: column;
   align-items: center;
   gap: 1.5rem;
-  padding: 3rem 2rem 4rem;
+  padding: 3rem 2rem 6rem;
   scroll-snap-align: end;
 
   .site-footer__line {
