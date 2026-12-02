@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 
-import { IconLink } from "@/components/atoms";
+import { IconLink, Tooltip } from "@/components/atoms";
 import type { SocialLink } from "@/data/links";
 import type { Locale } from "@/i18n";
 
@@ -16,9 +16,11 @@ const href = (link: SocialLink) =>
 <template>
   <ul class="social-links" :aria-label="$t('socials.label')">
     <li v-for="link in links" :key="link.key">
-      <IconLink :href="href(link)" :label="$t(`socials.${link.key}`)">
-        <component :is="link.icon" aria-hidden="true" />
-      </IconLink>
+      <Tooltip :text="$t(`socials.${link.key}`)">
+        <IconLink :href="href(link)" :label="$t(`socials.${link.key}`)">
+          <component :is="link.icon" aria-hidden="true" />
+        </IconLink>
+      </Tooltip>
     </li>
   </ul>
 </template>

@@ -3,6 +3,7 @@ import { type Component, useId, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { ChevronIcon, ItalyIcon, UnitedKingdomIcon } from "@/assets";
+import { Tooltip } from "@/components/atoms";
 import { type Locale, locales, setLocale } from "@/i18n";
 
 const flags: Record<Locale, Component> = {
@@ -22,15 +23,17 @@ function choose(next: Locale) {
 
 <template>
   <div class="select-language">
-    <button
-      class="select-language__toggle"
-      type="button"
-      :popovertarget="menuId"
-      :aria-label="$t('language.label')"
-    >
-      <component :is="flags[locale as Locale]" aria-hidden="true" />
-      <ChevronIcon class="select-language__chevron" aria-hidden="true" />
-    </button>
+    <Tooltip :text="$t('language.label')">
+      <button
+        class="select-language__toggle"
+        type="button"
+        :popovertarget="menuId"
+        :aria-label="$t('language.label')"
+      >
+        <component :is="flags[locale as Locale]" aria-hidden="true" />
+        <ChevronIcon class="select-language__chevron" aria-hidden="true" />
+      </button>
+    </Tooltip>
     <ul :id="menuId" ref="menu" class="select-language__menu" popover>
       <li v-for="(name, code) in locales" :key="code">
         <button
