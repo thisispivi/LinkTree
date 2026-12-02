@@ -49,8 +49,9 @@ defineSlots<{ default(): unknown }>();
 
 .base__top {
   position: fixed;
-  right: max(1.25rem, env(safe-area-inset-right));
   bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
   z-index: 100;
 
   @supports (animation-timeline: scroll(root)) {
