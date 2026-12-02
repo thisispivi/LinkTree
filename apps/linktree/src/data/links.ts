@@ -27,7 +27,7 @@ export const socialLinks: SocialLink[] = [
     key: "resume",
     icon: ResumeIcon,
     url: (locale) =>
-      `${repositoryUrl}/blob/main/resume/Andrea_Piras_Resume_${locale.toUpperCase()}.pdf`,
+      `${repositoryUrl}/blob/main/resume/Andrea_Piras_Resume_${locale.slice(0, 2).toUpperCase()}.pdf`,
   },
   { key: "github", icon: GithubIcon, url: "https://github.com/thisispivi" },
   {

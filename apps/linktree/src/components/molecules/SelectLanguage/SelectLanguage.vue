@@ -6,8 +6,8 @@ import { ChevronIcon, ItalyIcon, UnitedKingdomIcon } from "@/assets";
 import { type Locale, locales, setLocale } from "@/i18n";
 
 const flags: Record<Locale, Component> = {
-  en: UnitedKingdomIcon,
-  it: ItalyIcon,
+  "en-GB": UnitedKingdomIcon,
+  "it-IT": ItalyIcon,
 };
 
 const { locale } = useI18n();
