@@ -1,0 +1,77 @@
+{
+  "hero": {
+    "role": "Sviluppatore Full Stack e consulente di Machine Learning",
+    "avatarAlt": "Ritratto di Andrea Piras",
+    "contact": "Contattami"
+  },
+  "socials": {
+    "label": "Link social",
+    "resume": "Curriculum",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "youtube": "YouTube"
+  },
+  "language": {
+    "label": "Cambia lingua"
+  },
+  "projects": {
+    "title": "I miei progetti",
+    "nav": "Vai a un progetto",
+    "liveSite": "Sito",
+    "source": "Codice",
+    "items": {
+      "travelMap": {
+        "title": "Travel Map",
+        "description": "Travel Map è una web app pensata per tracciare e rivivere i miei viaggi. Permette di visualizzare su una mappa interattiva tutte le destinazioni visitate e di esplorare una raccolta di foto e video per ciascun luogo."
+      },
+      "boardGamesTracker": {
+        "title": "Board Games Tracker",
+        "description": "Un'applicazione self-hosted per gestire la propria collezione di giochi da tavolo e scegliere cosa giocare durante le serate. Include lista desideri, importazione da BoardGameGeek, ricerca dei giochi con immagini, statistiche, librerie condivisibili e distribuzione tramite Docker Compose."
+      },
+      "syrto": {
+        "title": "Syrto Next",
+        "description": "Syrto Next è la piattaforma di financial intelligence per analisti, consulenti e team M&A. Copre oltre un milione di aziende italiane con bilanci riclassificati, più di 80 indici, assetti proprietari e governance, score proprietari e previsioni, e li trasforma in report AI e liste di target per sales e M&A."
+      },
+      "jellyfinSleepGuard": {
+        "title": "Jellyfin Sleep Guard",
+        "description": "Un plugin per Jellyfin che interrompe automaticamente la riproduzione se non viene rilevata alcuna interazione per un certo lasso di tempo, evitando che l'intera stagione venga riprodotta mentre stai dormendo."
+      },
+      "widgets": {
+        "title": "Pivi Widgets",
+        "description": "Widget per la schermata home di Android con orologio, meteo, calendario, attività quotidiana e luci Philips Hue, con una dashboard unica e uno stile diverso per ogni widget."
+      },
+      "dailyLog": {
+        "title": "DailyLog",
+        "description": "Un diario web privato per pasti, allenamenti, sonno e peso, con report, grafici ed esportazioni in PDF ed Excel."
+      },
+      "music": {
+        "title": "Music",
+        "description": "Un sito statico per la mia serie di playlist Spotify, con copertine, tracce, il player di Spotify, statistiche e una timeline di ogni uscita."
+      },
+      "linktree": {
+        "title": "Linktree",
+        "description": "Linktree è una webapp pensata per mostrare tutti i miei link in un unico posto. È il sito web che stai visitando attualmente."
+      },
+      "resume": {
+        "title": "Resume Builder",
+        "description": "Resume Builder è una web app moderna e personalizzabile che consente di creare curriculum professionali con più template, palette di colori, font e supporto multilingue. Modifica i tuoi dati tramite form o JSON, poi esportali in PDF. L'ho creato perché avevo bisogno di scrivere il mio CV."
+      },
+      "tennisdle": {
+        "title": "Tennisdle",
+        "description": "Tennisdle è una web app in cui si deve indovinare il tennista ATP o la tennista WTA del giorno basandosi su indizi come età, altezza, titoli vinti (Grand Slam, Olimpiadi, Finals) e stile di gioco (mano dominante e tipo di rovescio)."
+      },
+      "carsManager": {
+        "title": "Cars Manager",
+        "description": "Cars Manager è un'app local-first per la gestione completa dei propri veicoli. Permette di tenere organizzati rifornimenti, manutenzioni, assicurazioni, tasse, riparazioni, multe, promemoria e costi di possesso, offrendo dashboard, analisi, grafici, ricerca ed esportazione CSV all'interno di un'esperienza Flutter responsive e multipiattaforma."
+      }
+    }
+  },
+  "categories": {
+    "work": "Lavoro",
+    "projects": "Progetti",
+    "aiGenerated": "AI Generato",
+    "deprecated": "Deprecato"
+  }
+}

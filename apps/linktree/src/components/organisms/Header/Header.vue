@@ -1,150 +1,114 @@
-<script lang="ts" setup>
+<script setup lang="ts">
 import gsap from "gsap";
-import { nextTick, onMounted, ref } from "vue";
+import { onBeforeUnmount, onMounted, useTemplateRef } from "vue";
 
-import { MailIcon } from "../../../assets";
-import { openExternalUrl } from "../../../utils/openExternalUrl";
-import { Profile } from "../../atoms";
-import { SocialLinks } from "../../molecules";
+import { MailIcon } from "@/assets";
+import { Avatar, CtaLink, ScrollHint } from "@/components/atoms";
+import { SocialLinks } from "@/components/molecules";
+import { avatarUrl, email, socialLinks } from "@/data/links";
 
-const heroRef = ref<HTMLElement | null>(null);
+const hero = useTemplateRef<HTMLElement>("hero");
+let ctx: gsap.Context | undefined;
 
-const onContact = () => {
-  openExternalUrl("mailto:andreapiras2809@gmail.com");
-};
+onMounted(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-onMounted(async () => {
-  await nextTick();
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  if (!heroRef.value) return;
-
-  const avatar = heroRef.value.querySelector(".hero__avatar");
-  const firstName = heroRef.value.querySelector(".hero__name--first");
-  const nickName = heroRef.value.querySelector(".hero__name--accent");
-  const title = heroRef.value.querySelector(".hero__title");
-  const socialItems = heroRef.value.querySelectorAll(".hero__socials > *");
-  const contactBtn = heroRef.value.querySelector(".hero__contact");
-  const scrollHint = heroRef.value.querySelector(".hero__scroll");
-
-  gsap.set([avatar, firstName, nickName, title, contactBtn, scrollHint], {
-    opacity: 0,
-  });
-  gsap.set(socialItems, { opacity: 0 });
-
-  const tl = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.3 });
-
-  tl.to(avatar, { opacity: 1, duration: 1.2 })
-    .fromTo(
-      firstName,
-      { y: 60, opacity: 0, filter: "blur(8px)" },
-      { y: 0, opacity: 1, filter: "blur(0px)", duration: 1 },
-      "-=0.7"
-    )
-    .fromTo(
-      nickName,
-      { y: 30, opacity: 0, filter: "blur(6px)" },
-      { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.8 },
-      "-=0.5"
-    )
-    .fromTo(
-      title,
-      { opacity: 0, filter: "blur(4px)" },
-      { opacity: 1, filter: "blur(0px)", duration: 0.8 },
-      "-=0.4"
-    )
-    .fromTo(
-      socialItems,
-      { y: 15, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.5, stagger: 0.04 },
-      "-=0.3"
-    )
-    .fromTo(
-      contactBtn,
-      { y: 15, opacity: 0, scale: 0.95, transition: "none" },
-      { y: 0, opacity: 1, scale: 1, duration: 0.6, clearProps: "transition" },
-      "-=0.2"
-    )
-    .to(scrollHint, { opacity: 0.8, duration: 0.8 }, "-=0.1");
+  ctx = gsap.context(() => {
+    gsap
+      .timeline({ defaults: { ease: "expo.out" }, delay: 0.3 })
+      .from(".hero__avatar", { autoAlpha: 0, duration: 1.2 })
+      .from(
+        ".hero__name-first",
+        { y: "3.75rem", autoAlpha: 0, filter: "blur(0.5rem)", duration: 1 },
+        "-=0.7"
+      )
+      .from(
+        ".hero__name-nick",
+        {
+          y: "1.875rem",
+          autoAlpha: 0,
+          filter: "blur(0.375rem)",
+          duration: 0.8,
+        },
+        "-=0.5"
+      )
+      .from(
+        ".hero__role",
+        { autoAlpha: 0, filter: "blur(0.25rem)", duration: 0.8 },
+        "-=0.4"
+      )
+      .from(
+        ".hero__socials li",
+        { y: "0.9375rem", autoAlpha: 0, duration: 0.5, stagger: 0.04 },
+        "-=0.3"
+      )
+      .from(
+        ".hero__contact",
+        {
+          y: "0.9375rem",
+          autoAlpha: 0,
+          scale: 0.95,
+          transition: "none",
+          clearProps: "transition",
+          duration: 0.6,
+        },
+        "-=0.2"
+      )
+      .from(".hero__scroll", { autoAlpha: 0, duration: 0.8 }, "-=0.1");
+  }, hero.value ?? undefined);
 });
+
+onBeforeUnmount(() => ctx?.revert());
 </script>
 
 <template>
-  <section ref="heroRef" class="hero">
+  <section ref="hero" class="hero">
     <div class="hero__identity">
-      <Profile class="hero__avatar" />
+      <Avatar
+        class="hero__avatar"
+        :src="avatarUrl"
+        :alt="$t('hero.avatarAlt')"
+      />
       <h1 class="hero__name">
-        <span class="hero__name--first">Andrea Piras</span>
-        <span class="hero__name--accent">(Pivi)</span>
+        <span class="hero__name-first">Andrea Piras</span>
+        <span class="hero__name-nick">(Pivi)</span>
       </h1>
-      <p class="hero__title">
-        {{ $t("header.description") }}
-      </p>
+      <p class="hero__role">{{ $t("hero.role") }}</p>
     </div>
-    <SocialLinks class="hero__socials" />
-    <button class="hero__contact" @click="onContact">
-      <span class="hero__contact-glow" aria-hidden="true"></span>
-      <span class="hero__contact-inner">
-        <MailIcon class="hero__contact-icon" />
-        <span class="hero__contact-label">{{ $t("contactMe") }}</span>
-      </span>
-    </button>
-
-    <div class="hero__scroll" aria-hidden="true">
-      <span class="hero__scroll-chevron"></span>
-      <span class="hero__scroll-chevron"></span>
-      <span class="hero__scroll-chevron"></span>
-    </div>
+    <SocialLinks class="hero__socials" :links="socialLinks" />
+    <CtaLink class="hero__contact" :href="`mailto:${email}`">
+      <MailIcon aria-hidden="true" />
+      <span>{{ $t("hero.contact") }}</span>
+    </CtaLink>
+    <ScrollHint class="hero__scroll" />
   </section>
 </template>
 
 <style lang="scss" scoped>
-@use "../../../styles/variables.scss" as v;
-@use "../../../styles/mixins.scss" as m;
-
-@property --contact-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes contact-spin {
-  to {
-    --contact-angle: 1turn;
-  }
-}
-
-@keyframes scroll-chevron {
-  0%,
-  100% {
-    opacity: 0.15;
-    transform: translateY(-0.2rem) rotate(45deg);
-  }
-  40% {
-    opacity: 1;
-    transform: translateY(0.2rem) rotate(45deg);
-  }
-}
-
 .hero {
+  position: relative;
+  z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100svh;
+  gap: 2rem;
   width: 100%;
+  min-height: 100svh;
   padding: 4rem 2rem 6rem;
-  position: relative;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  z-index: 10;
-  gap: 2rem;
+
+  @media (max-width: 40rem) {
+    padding-bottom: 7rem;
+  }
 
   .hero__identity {
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
     gap: 0.75rem;
+    text-align: center;
   }
 
   .hero__name {
@@ -152,162 +116,45 @@ onMounted(async () => {
     flex-direction: column;
     align-items: center;
     gap: 0.1rem;
-    font-family: "Playfair Display", serif;
     margin-top: 0.5rem;
-
-    .hero__name--first {
-      font-size: clamp(2.8rem, 7vw, 4.5rem);
-      font-weight: 900;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      @include m.text-gradient;
-    }
-
-    .hero__name--accent {
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
-      font-weight: 400;
-      font-style: italic;
-      color: rgba(241, 241, 241, 0.45);
-      line-height: 1.3;
-    }
   }
 
-  .hero__title {
-    color: v.$on-surface-variant;
+  .hero__name-first {
+    font-size: clamp(2.8rem, 7vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    @include m.text-gradient;
+  }
+
+  .hero__name-nick {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.3;
+    color: v.$on-surface-subtle;
+  }
+
+  .hero__role {
+    max-width: 28rem;
+    margin-top: 0.5rem;
     font-size: 1.05rem;
     font-weight: 500;
-    letter-spacing: 0.02em;
-    max-width: 28rem;
-    text-align: center;
     line-height: 1.6;
-    margin-top: 0.5rem;
+    letter-spacing: 0.02em;
+    color: v.$on-surface-variant;
   }
 
   .hero__contact {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 3rem;
-    padding: 0 2rem;
     margin-top: 0.5rem;
-    border-radius: 9999px;
-    outline: none;
-    border: 0.125rem solid transparent;
-    cursor: pointer;
-    background:
-      linear-gradient(v.$surface-0, v.$surface-0) padding-box,
-      conic-gradient(
-          from var(--contact-angle, 0deg),
-          v.$surface-0 0turn,
-          v.$pink 0.25turn,
-          v.$orange 0.45turn,
-          v.$pink 0.65turn,
-          v.$surface-0 0.85turn,
-          v.$surface-0 1turn
-        )
-        border-box;
-    animation: contact-spin 4s linear infinite;
-    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.25);
-    transition:
-      transform 0.3s ease,
-      box-shadow 0.3s ease;
-
-    .hero__contact-glow {
-      position: absolute;
-      inset: -0.125rem;
-      border-radius: inherit;
-      background: radial-gradient(
-        60% 80% at 50% 120%,
-        rgba(v.$pink, 0.2),
-        rgba(v.$orange, 0.15),
-        transparent 70%
-      );
-      filter: blur(0.75rem);
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .hero__contact-inner {
-      position: relative;
-      z-index: 1;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .hero__contact-icon {
-      width: 1rem;
-      height: 1rem;
-      color: v.$pink;
-    }
-
-    .hero__contact-label {
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      @include m.text-gradient;
-      filter: brightness(1.3);
-    }
-
-    &:hover {
-      transform: translateY(-0.125rem);
-      animation-duration: 1.5s;
-      box-shadow:
-        0 0.75rem 2rem rgba(0, 0, 0, 0.35),
-        0 0 1.5rem rgba(v.$pink, 0.15);
-    }
-
-    &:active {
-      transform: translateY(0);
-    }
   }
 
   .hero__scroll {
     position: absolute;
     bottom: 3rem;
     left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.1rem;
-    pointer-events: none;
+    translate: -50% 0;
     opacity: 0.8;
-  }
-
-  .hero__scroll-chevron {
-    width: 0.85rem;
-    height: 0.85rem;
-    margin-top: -0.35rem;
-    border-right: 0.15rem solid v.$pink;
-    border-bottom: 0.15rem solid v.$orange;
-    border-radius: 0 0 0.15rem 0;
-    animation: scroll-chevron 1.6s ease-in-out infinite;
-
-    &:nth-child(2) {
-      animation-delay: 0.18s;
-    }
-
-    &:nth-child(3) {
-      animation-delay: 0.36s;
-    }
-  }
-
-  @media (max-width: 40rem) {
-    padding-bottom: 7rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__contact {
-    animation: none;
-  }
-  .hero__scroll-chevron {
-    animation: none;
-    opacity: 1;
-    transform: rotate(45deg);
   }
 }
 </style>

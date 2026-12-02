@@ -1,18 +1,15 @@
-export enum CategoryType {
-  WORK = "work",
-  PROJECTS = "projects",
-  AI_GENERATED = "aiGenerated",
-  DEPRECATED = "deprecated",
-}
+import type en from "@/i18n/en.json";
 
-export const CategoryColor: Record<CategoryType, string> = {
-  [CategoryType.WORK]: "#ee548c",
-  [CategoryType.PROJECTS]: "#fc8b59",
-  [CategoryType.AI_GENERATED]: "#4ade80",
-  [CategoryType.DEPRECATED]: "#9ca3af",
+export type Category = keyof typeof en.categories;
+
+export const categoryColors: Record<Category, string> = {
+  work: "#ee548c",
+  projects: "#fc8b59",
+  aiGenerated: "#4ade80",
+  deprecated: "#9ca3af",
 };
 
-type ScreenKind = "desktop" | "phone" | "widget";
+export type ScreenKind = "desktop" | "phone" | "widget";
 
 interface Screen {
   src: string;
@@ -21,11 +18,11 @@ interface Screen {
 }
 
 export interface Project {
-  url: string;
-  key: string;
-  pillKeys: CategoryType[];
-  githubUrl?: string;
-  logo?: string;
+  key: keyof typeof en.projects.items;
+  liveUrl?: string;
+  sourceUrl?: string;
+  logo: string;
+  categories: Category[];
   colors: {
     primary: string;
     background: string[];
@@ -33,8 +30,6 @@ export interface Project {
   stack: string[];
   screens: Screen[];
 }
-
-export type Projects = Project[];
 
 const screen = (
   folder: string,
@@ -47,10 +42,10 @@ const logo = (folder: string, file = "logo.svg") =>
 
 export const projects: Project[] = [
   {
-    url: "https://map.pivi.dev/",
     key: "travelMap",
-    pillKeys: [CategoryType.PROJECTS],
-    githubUrl: "https://github.com/thisispivi/TravelMap",
+    liveUrl: "https://map.pivi.dev/",
+    categories: ["projects"],
+    sourceUrl: "https://github.com/thisispivi/TravelMap",
     logo: logo("TravelMap"),
     colors: {
       primary: "#ea4335",
@@ -64,10 +59,10 @@ export const projects: Project[] = [
     ],
   },
   {
-    url: "https://demo.boardgames.pivi.dev/",
     key: "boardGamesTracker",
-    pillKeys: [CategoryType.PROJECTS, CategoryType.AI_GENERATED],
-    githubUrl: "https://github.com/thisispivi/BoardGamesTracker",
+    liveUrl: "https://demo.boardgames.pivi.dev/",
+    categories: ["projects", "aiGenerated"],
+    sourceUrl: "https://github.com/thisispivi/BoardGamesTracker",
     logo: logo("BoardGamesTracker"),
     colors: {
       primary: "#2f9e7f",
@@ -89,9 +84,9 @@ export const projects: Project[] = [
     ],
   },
   {
-    url: "https://app.syrto.ai/",
     key: "syrto",
-    pillKeys: [CategoryType.WORK],
+    liveUrl: "https://app.syrto.ai/",
+    categories: ["work"],
     logo: logo("Syrto"),
     colors: {
       primary: "#3442ff",
@@ -105,10 +100,9 @@ export const projects: Project[] = [
     ],
   },
   {
-    url: "https://github.com/thisispivi/JellyfinSleepGuard",
     key: "jellyfinSleepGuard",
-    pillKeys: [CategoryType.PROJECTS, CategoryType.AI_GENERATED],
-    githubUrl: "https://github.com/thisispivi/JellyfinSleepGuard",
+    categories: ["projects", "aiGenerated"],
+    sourceUrl: "https://github.com/thisispivi/JellyfinSleepGuard",
     logo: logo("JellyfinSleepGuard", "logo.webp"),
     colors: {
       primary: "#7c6cff",
@@ -122,10 +116,9 @@ export const projects: Project[] = [
     ],
   },
   {
-    url: "https://github.com/thisispivi/Widgets",
     key: "widgets",
-    pillKeys: [CategoryType.PROJECTS, CategoryType.AI_GENERATED],
-    githubUrl: "https://github.com/thisispivi/Widgets",
+    categories: ["projects", "aiGenerated"],
+    sourceUrl: "https://github.com/thisispivi/Widgets",
     logo: logo("Widgets"),
     colors: {
       primary: "#b8ceb8",
@@ -146,10 +139,10 @@ export const projects: Project[] = [
     ],
   },
   {
-    url: "https://demo.dailylog.pivi.dev/",
     key: "dailyLog",
-    pillKeys: [CategoryType.PROJECTS, CategoryType.AI_GENERATED],
-    githubUrl: "https://github.com/thisispivi/DailyLog",
+    liveUrl: "https://demo.dailylog.pivi.dev/",
+    categories: ["projects", "aiGenerated"],
+    sourceUrl: "https://github.com/thisispivi/DailyLog",
     logo: logo("DailyLog"),
     colors: {
       primary: "#8b7cf6",
@@ -163,10 +156,10 @@ export const projects: Project[] = [
     ],
   },
   {
-    url: "https://music.pivi.dev/",
     key: "music",
-    pillKeys: [CategoryType.PROJECTS, CategoryType.AI_GENERATED],
-    githubUrl: "https://github.com/thisispivi/Music",
+    liveUrl: "https://music.pivi.dev/",
+    categories: ["projects", "aiGenerated"],
+    sourceUrl: "https://github.com/thisispivi/Music",
     logo: logo("Music"),
     colors: {
       primary: "#a78bfa",
@@ -180,10 +173,10 @@ export const projects: Project[] = [
     ],
   },
   {
-    url: "https://linktree.pivi.dev/",
     key: "linktree",
-    pillKeys: [CategoryType.PROJECTS],
-    githubUrl: "https://github.com/thisispivi/LinkTree",
+    liveUrl: "https://linktree.pivi.dev/",
+    categories: ["projects"],
+    sourceUrl: "https://github.com/thisispivi/LinkTree",
     logo: logo("Linktree"),
     colors: {
       primary: "#eb3678",
@@ -197,16 +190,16 @@ export const projects: Project[] = [
     ],
   },
   {
-    url: "https://resume.pivi.dev/",
     key: "resume",
-    pillKeys: [CategoryType.PROJECTS, CategoryType.AI_GENERATED],
-    githubUrl: "https://github.com/thisispivi/Resume",
+    liveUrl: "https://resume.pivi.dev/",
+    categories: ["projects", "aiGenerated"],
+    sourceUrl: "https://github.com/thisispivi/Resume",
     logo: logo("Resume"),
     colors: {
       primary: "#2a9bb5",
       background: ["#2a9bb5", "#7fd1e0", "#0f4c5c"],
     },
-    stack: ["React", "TypeScript", "Vite", "SCSS"],
+    stack: ["React", "TypeScript", "Vite", "SCSS", "jsPDF"],
     screens: [
       screen("Resume", "design"),
       screen("Resume", "editor"),
@@ -214,16 +207,16 @@ export const projects: Project[] = [
     ],
   },
   {
-    url: "https://tennisdle.pivi.dev/",
     key: "tennisdle",
-    pillKeys: [CategoryType.PROJECTS, CategoryType.DEPRECATED],
-    githubUrl: "https://github.com/thisispivi/Tennisdle",
+    liveUrl: "https://tennisdle.pivi.dev/",
+    categories: ["projects", "deprecated"],
+    sourceUrl: "https://github.com/thisispivi/Tennisdle",
     logo: logo("Tennisdle"),
     colors: {
       primary: "#e8d81a",
       background: ["#e8d81a", "#9acd32", "#3a7d44"],
     },
-    stack: ["Vue", "TypeScript", "SCSS", "Python"],
+    stack: ["Vue 3", "TypeScript", "Vite", "SCSS", "Python"],
     screens: [
       screen("Tennisdle", "all-players"),
       screen("Tennisdle", "home"),
@@ -231,20 +224,16 @@ export const projects: Project[] = [
     ],
   },
   {
-    url: "https://carsmanager.pivi.dev/",
     key: "carsManager",
-    pillKeys: [
-      CategoryType.PROJECTS,
-      CategoryType.AI_GENERATED,
-      CategoryType.DEPRECATED,
-    ],
-    githubUrl: "https://github.com/thisispivi/CarsManager",
+    liveUrl: "https://carsmanager.pivi.dev/",
+    categories: ["projects", "aiGenerated", "deprecated"],
+    sourceUrl: "https://github.com/thisispivi/CarsManager",
     logo: logo("CarsManager", "logo.webp"),
     colors: {
       primary: "#f85828",
       background: ["#f85828", "#ffb347", "#d7263d"],
     },
-    stack: ["Flutter", "Dart", "Kotlin", "Swift"],
+    stack: ["Flutter", "Dart", "Riverpod", "go_router"],
     screens: [
       screen("CarsManager", "expenses", "phone"),
       screen("CarsManager", "fuel", "phone"),

@@ -1,37 +1,30 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { ExternalLinkIcon, GithubIcon } from "@/assets";
+import { Pill } from "@/components/atoms";
+import { categoryColors, type Project } from "@/data/projects";
 
-import { ExternalLinkIcon, GithubIcon } from "../../../assets";
-import { CategoryColor, type Project } from "../../../data/projects";
-import { Pill } from "../../atoms";
-
-const { project } = defineProps<{ project: Project }>();
-
-const hasLiveSite = computed(() => project.url !== project.githubUrl);
+defineProps<{ project: Project }>();
 </script>
 
 <template>
   <div class="chapter" :style="{ '--accent': project.colors.primary }">
     <div class="chapter__head">
-      <img
-        v-if="project.logo"
-        class="chapter__logo"
-        :src="project.logo"
-        alt=""
-      />
-      <h3 class="chapter__title">{{ $t(`projects.${project.key}.title`) }}</h3>
+      <img class="chapter__logo" :src="project.logo" alt="" />
+      <h3 class="chapter__title">
+        {{ $t(`projects.items.${project.key}.title`) }}
+      </h3>
     </div>
     <p class="chapter__desc chapter__reveal">
-      {{ $t(`projects.${project.key}.description`) }}
+      {{ $t(`projects.items.${project.key}.description`) }}
     </p>
 
     <div class="chapter__pills chapter__reveal">
       <Pill
-        v-for="category in project.pillKeys"
+        v-for="category in project.categories"
         :key="category"
-        :color="CategoryColor[category]"
+        :color="categoryColors[category]"
       >
-        <p>{{ $t(`categories.${category}`) }}</p>
+        {{ $t(`categories.${category}`) }}
       </Pill>
     </div>
 
@@ -41,36 +34,30 @@ const hasLiveSite = computed(() => project.url !== project.githubUrl);
 
     <div class="chapter__links chapter__reveal">
       <a
-        v-if="hasLiveSite"
+        v-if="project.liveUrl"
         class="chapter__link chapter__link--primary"
-        :href="project.url"
+        :href="project.liveUrl"
         target="_blank"
         rel="noopener noreferrer"
       >
-        <ExternalLinkIcon
-          class="chapter__icon chapter__icon--stroke"
-          aria-hidden="true"
-        />
+        <ExternalLinkIcon class="chapter__icon" aria-hidden="true" />
         {{ $t("projects.liveSite") }}
       </a>
       <a
-        v-if="project.githubUrl"
+        v-if="project.sourceUrl"
         class="chapter__link"
-        :href="project.githubUrl"
+        :href="project.sourceUrl"
         target="_blank"
         rel="noopener noreferrer"
       >
         <GithubIcon class="chapter__icon" aria-hidden="true" />
-        {{ $t("projects.sourceCode") }}
+        {{ $t("projects.source") }}
       </a>
     </div>
   </div>
 </template>
 
 <style lang="scss" scoped>
-@use "../../../styles/variables.scss" as v;
-@use "../../../styles/mixins.scss" as m;
-
 .chapter {
   display: flex;
   flex-direction: column;
@@ -141,14 +128,14 @@ const hasLiveSite = computed(() => project.url !== project.githubUrl);
     min-height: 2.75rem;
     line-height: 1;
     padding: 0 1.1rem;
-    border-radius: 999px;
+    border-radius: 999rem;
     font-size: 0.82rem;
     font-weight: 600;
     text-decoration: none;
     color: v.$on-surface;
     background: v.$surface-2;
     border: 0.0625rem solid v.$surface-3;
-    @include m.transition(background, 0.2s, ease);
+    transition: background 0.2s ease;
 
     &:hover {
       background: v.$surface-3;
@@ -176,10 +163,6 @@ const hasLiveSite = computed(() => project.url !== project.githubUrl);
     width: 1rem;
     height: 1rem;
     fill: currentColor;
-
-    &--stroke {
-      fill: none;
-    }
   }
 }
 </style>

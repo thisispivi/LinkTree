@@ -1,49 +1,51 @@
 <script setup lang="ts">
-const VERSION = __APP_VERSION__;
-const REPOSITORY = "https://github.com/thisispivi/LinkTree";
+import { repositoryUrl } from "@/data/links";
+
+const version = __APP_VERSION__;
+const year = new Date().getFullYear();
 </script>
 
 <template>
   <footer class="site-footer">
     <div class="site-footer__line"></div>
     <p class="site-footer__text">
-      &copy; {{ new Date().getFullYear() }} Andrea Piras ·
+      &copy; {{ year }} Andrea Piras ·
       <a
-        :href="`${REPOSITORY}/releases/tag/v${VERSION}`"
+        :href="`${repositoryUrl}/releases/tag/v${version}`"
         target="_blank"
-        rel="noopener"
-        >v{{ VERSION }}</a
+        rel="noopener noreferrer"
+        >v{{ version }}</a
       >
       ·
-      <a :href="REPOSITORY" target="_blank" rel="noopener">GitHub</a>
+      <a :href="repositoryUrl" target="_blank" rel="noopener noreferrer"
+        >GitHub</a
+      >
     </p>
   </footer>
 </template>
 
-<style scoped lang="scss">
-@use "../../../styles/variables.scss" as v;
-
+<style lang="scss" scoped>
 .site-footer {
-  scroll-snap-align: end;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 3rem 2rem 4rem;
   gap: 1.5rem;
+  padding: 3rem 2rem 4rem;
+  scroll-snap-align: end;
 
   .site-footer__line {
     width: 3rem;
     height: 0.125rem;
-    background: v.$gradient-pink-orange;
     border-radius: 0.0625rem;
+    background: v.$gradient-pink-orange;
     opacity: 0.4;
   }
 
   .site-footer__text {
     font-size: 0.75rem;
     font-weight: 500;
-    color: v.$on-surface-muted;
     letter-spacing: 0.08em;
+    color: v.$on-surface-muted;
 
     a {
       color: inherit;

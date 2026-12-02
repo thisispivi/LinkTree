@@ -1,7 +1,7 @@
 {
   "name": "linktree-workspace",
   "private": true,
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.25.1",
   "scripts": {
     "dev": "pnpm --filter linktree dev",
     "build": "pnpm --filter linktree build",

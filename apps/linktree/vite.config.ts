@@ -4,19 +4,27 @@ import { defineConfig } from "vite";
 import { qrcode } from "vite-plugin-qrcode";
 import svgLoader from "vite-svg-loader";
 
-import { version } from "./package.json";
+import pkg from "./package.json" with { type: "json" };
 
 export default defineConfig({
   plugins: [vue(), svgLoader(), qrcode()],
-  base: "/",
-  define: { __APP_VERSION__: JSON.stringify(version) },
+  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+  resolve: {
+    alias: { "@": "/src" },
+  },
   server: {
     watch: { usePolling: true },
     host: true,
   },
   css: {
+    preprocessorOptions: {
+      scss: {
+        additionalData:
+          '@use "@/styles/variables" as v;\n@use "@/styles/mixins" as m;\n',
+      },
+    },
     postcss: {
-      plugins: [autoprefixer({})],
+      plugins: [autoprefixer()],
     },
   },
 });

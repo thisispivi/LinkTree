@@ -1,3 +1,1 @@
-import Base from "./Base/Base.vue";
-
-export { Base };
+export { default as Base } from "./Base/Base.vue";

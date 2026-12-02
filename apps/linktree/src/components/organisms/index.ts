@@ -1,5 +1,3 @@
-import Footer from "./Footer/Footer.vue";
-import Header from "./Header/Header.vue";
-import Projects from "./Projects/Projects.vue";
-
-export { Footer, Header, Projects };
+export { default as Footer } from "./Footer/Footer.vue";
+export { default as Header } from "./Header/Header.vue";
+export { default as Projects } from "./Projects/Projects.vue";

@@ -2,30 +2,24 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
 
-import { Projects } from "../../../data/projects";
-import { ProjectChapter, ProjectScreens } from "../../molecules";
-
-const { projects } = defineProps({
-  projects: { type: Array as () => Projects, required: true },
-});
+import { ProjectChapter, ProjectScreens } from "@/components/molecules";
+import { projects } from "@/data/projects";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-const SCROLLER = ".home";
-const root = ref<HTMLElement | null>(null);
+const root = useTemplateRef<HTMLElement>("root");
 const active = ref(0);
+const activeProject = computed(() => projects[active.value]);
 
 const frameColors = computed(() => {
-  const bg = projects[active.value].colors.background;
-  return Object.fromEntries(
-    [0, 1, 2].map((i) => [`--c${i + 1}`, bg[i] ?? bg[0]])
-  );
+  const [c1, c2 = c1, c3 = c1] = activeProject.value?.colors.background ?? [];
+  return { "--c1": c1, "--c2": c2, "--c3": c3 };
 });
-let mm: gsap.MatchMedia | null = null;
-let motion = true;
 
+let mm: gsap.MatchMedia | undefined;
+let motion = true;
 let parallax: { x: gsap.QuickToFunc; y: gsap.QuickToFunc; depth: number }[] =
   [];
 
@@ -40,13 +34,14 @@ function bindParallax(slide: HTMLElement) {
 }
 
 function activate(i: number) {
-  if (i === active.value || !root.value) return;
-  const slides = root.value.querySelectorAll<HTMLElement>(".projects__slide");
-  const prev = slides[active.value];
-  const next = slides[i];
+  const slides = root.value?.querySelectorAll<HTMLElement>(".projects__slide");
+  const prev = slides?.[active.value];
+  const next = slides?.[i];
+  if (i === active.value || !prev || !next) return;
+
   const dir = i > active.value ? 1 : -1;
-  active.value = i;
   const d = motion ? 1 : 0;
+  active.value = i;
   gsap.killTweensOf([prev, next]);
   gsap
     .timeline({ defaults: { ease: "power3.out", duration: 0.7 * d } })
@@ -59,7 +54,7 @@ function activate(i: number) {
     )
     .fromTo(
       next.querySelectorAll("[data-depth]"),
-      { y: 70 * dir },
+      { y: `${4.375 * dir}rem` },
       { y: 0, stagger: 0.05 * d },
       0
     )
@@ -68,148 +63,142 @@ function activate(i: number) {
 }
 
 function goTo(i: number) {
-  root.value?.querySelectorAll(".projects__chapter")[i].scrollIntoView({
+  root.value?.querySelectorAll(".projects__chapter")[i]?.scrollIntoView({
     behavior: motion ? "smooth" : "auto",
     block: "center",
   });
 }
 
+function revealEachTime(
+  trigger: Element,
+  start: string,
+  tl: gsap.core.Timeline
+) {
+  ScrollTrigger.create({
+    trigger,
+    start,
+    end: "bottom 15%",
+    onEnter: () => tl.play(),
+    onEnterBack: () => tl.play(),
+  });
+  ScrollTrigger.create({
+    trigger,
+    start: "top bottom",
+    end: "bottom top",
+    onLeave: () => tl.pause(0),
+    onLeaveBack: () => tl.pause(0),
+  });
+}
+
+function revealScreens(inline: Element) {
+  revealEachTime(
+    inline,
+    "top 85%",
+    gsap
+      .timeline({ paused: true, defaults: { ease: "power3.out" } })
+      .from(inline, { scale: 0.94, autoAlpha: 0, duration: 0.6 })
+      .from(
+        inline.querySelectorAll(".screens__layer"),
+        {
+          yPercent: 40,
+          rotation: (i: number) => (i - 1) * 5,
+          autoAlpha: 0,
+          stagger: 0.1,
+          duration: 0.8,
+        },
+        0.1
+      )
+  );
+}
+
+function revealText(chapter: Element) {
+  const text = chapter.querySelector(".chapter");
+  const title = chapter.querySelector(".chapter__title");
+  if (!text || !title) return;
+  const split = SplitText.create(title, { type: "words,chars", mask: "words" });
+  revealEachTime(
+    text,
+    "top 80%",
+    gsap
+      .timeline({ paused: true })
+      .from(split.chars, {
+        yPercent: 110,
+        stagger: 0.015,
+        duration: 0.6,
+        ease: "power3.out",
+      })
+      .from(
+        chapter.querySelectorAll(".chapter__reveal"),
+        {
+          y: "1.125rem",
+          autoAlpha: 0,
+          stagger: 0.07,
+          duration: 0.5,
+          ease: "power2.out",
+        },
+        "-=0.4"
+      )
+  );
+}
+
+function followPointer(frame: HTMLElement) {
+  const move = (e: PointerEvent) => {
+    const r = frame.getBoundingClientRect();
+    const dx = ((e.clientX - r.left) / r.width - 0.5) * 14;
+    const dy = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    parallax.forEach((l) => (l.x(dx * l.depth), l.y(dy * l.depth)));
+  };
+  const reset = () => parallax.forEach((l) => (l.x(0), l.y(0)));
+  frame.addEventListener("pointermove", move);
+  frame.addEventListener("pointerleave", reset);
+  return () => {
+    frame.removeEventListener("pointermove", move);
+    frame.removeEventListener("pointerleave", reset);
+  };
+}
+
 onMounted(() => {
-  const el = root.value!;
+  const el = root.value;
+  if (!el) return;
   const chapters = gsap.utils.toArray<HTMLElement>(".projects__chapter", el);
+  const slides = el.querySelectorAll<HTMLElement>(".projects__slide");
+  const frame = el.querySelector<HTMLElement>(".projects__frame");
   mm = gsap.matchMedia();
 
   mm.add(
     {
-      desktop: "(min-width: 1024px)",
-      mobile: "(max-width: 1023px)",
+      desktop: "(min-width: 64rem)",
       reduce: "(prefers-reduced-motion: reduce)",
       hover: "(hover: hover) and (pointer: fine)",
     },
-    (ctx) => {
-      const { desktop, mobile, reduce, hover } = ctx.conditions!;
+    ({ conditions }) => {
+      const { desktop, reduce, hover } = conditions ?? {};
       motion = !reduce;
-      const cleanups: (() => void)[] = [];
 
       if (desktop) {
-        const slides = el.querySelectorAll<HTMLElement>(".projects__slide");
+        const current = slides[active.value];
         gsap.set(slides, { autoAlpha: 0 });
-        gsap.set(slides[active.value], { autoAlpha: 1, zIndex: 2 });
-        chapters.forEach((ch, i) =>
+        if (current) gsap.set(current, { autoAlpha: 1, zIndex: 2 });
+        chapters.forEach((chapter, i) =>
           ScrollTrigger.create({
-            trigger: ch,
-            scroller: SCROLLER,
+            trigger: chapter,
             start: "top 70%",
             end: "bottom 70%",
             onToggle: (self) => self.isActive && activate(i),
           })
         );
+        if (motion && hover && frame && current) bindParallax(current);
+      }
 
-        if (motion && hover) {
-          const frame = el.querySelector<HTMLElement>(".projects__frame")!;
-          bindParallax(slides[active.value]);
-          const move = (e: PointerEvent) => {
-            const r = frame.getBoundingClientRect();
-            const dx = ((e.clientX - r.left) / r.width - 0.5) * 14;
-            const dy = ((e.clientY - r.top) / r.height - 0.5) * 2;
-            parallax.forEach((l) => (l.x(dx * l.depth), l.y(dy * l.depth)));
-          };
-          const reset = () => parallax.forEach((l) => (l.x(0), l.y(0)));
-          frame.addEventListener("pointermove", move);
-          frame.addEventListener("pointerleave", reset);
-          cleanups.push(() => {
-            frame.removeEventListener("pointermove", move);
-            frame.removeEventListener("pointerleave", reset);
-          });
+      if (motion) {
+        for (const chapter of chapters) {
+          const inline = chapter.querySelector(".projects__inline");
+          if (!desktop && inline) revealScreens(inline);
+          revealText(chapter);
         }
       }
 
-      const revealEachTime = (
-        trigger: Element,
-        start: string,
-        build: () => gsap.core.Timeline
-      ) => {
-        let tl = build();
-        const reset = () => {
-          tl.progress(1).kill();
-          ctx.add(() => (tl = build()));
-        };
-        const play = () => tl.play();
-        ScrollTrigger.create({
-          trigger,
-          scroller: SCROLLER,
-          start,
-          end: "bottom 15%",
-          onEnter: play,
-          onEnterBack: play,
-        });
-        ScrollTrigger.create({
-          trigger,
-          scroller: SCROLLER,
-          start: "top bottom",
-          end: "bottom top",
-          onLeave: reset,
-          onLeaveBack: reset,
-        });
-      };
-
-      if (mobile && motion) {
-        chapters.forEach((ch) => {
-          const inline = ch.querySelector<HTMLElement>(".projects__inline")!;
-          revealEachTime(inline, "top 85%", () =>
-            gsap
-              .timeline({ paused: true, defaults: { ease: "power3.out" } })
-              .from(inline, { scale: 0.94, autoAlpha: 0, duration: 0.6 })
-              .from(
-                inline.querySelectorAll(".screens__layer"),
-                {
-                  yPercent: 40,
-                  rotation: (i: number) => (i - 1) * 5,
-                  autoAlpha: 0,
-                  stagger: 0.1,
-                  duration: 0.8,
-                },
-                0.1
-              )
-          );
-        });
-      }
-
-      if (motion)
-        chapters.forEach((ch) => {
-          const title = ch.querySelector(".chapter__title")!;
-          const reveals = ch.querySelectorAll(".chapter__reveal");
-          revealEachTime(ch.querySelector(".chapter")!, "top 80%", () => {
-            const split = SplitText.create(title, {
-              type: "words,chars",
-              mask: "words",
-            });
-            return gsap
-              .timeline({
-                paused: true,
-                onComplete: () => split.revert(),
-              })
-              .from(split.chars, {
-                yPercent: 110,
-                stagger: 0.015,
-                duration: 0.6,
-                ease: "power3.out",
-              })
-              .fromTo(
-                reveals,
-                { y: 18, autoAlpha: 0 },
-                {
-                  y: 0,
-                  autoAlpha: 1,
-                  stagger: 0.07,
-                  duration: 0.5,
-                  ease: "power2.out",
-                },
-                "-=0.4"
-              );
-          });
-        });
-      return () => cleanups.forEach((c) => c());
+      if (desktop && motion && hover && frame) return followPointer(frame);
     }
   );
 });
@@ -219,7 +208,7 @@ onBeforeUnmount(() => mm?.revert());
 
 <template>
   <section ref="root" class="projects">
-    <h2 class="projects__label">{{ $t("projects.sectionTitle") }}</h2>
+    <h2 class="projects__label">{{ $t("projects.title") }}</h2>
 
     <div class="projects__stage">
       <div class="projects__chapters">
@@ -230,16 +219,16 @@ onBeforeUnmount(() => mm?.revert());
           :class="{ 'projects__chapter--active': active === i }"
         >
           <div class="projects__inline">
-            <ProjectScreens :project="project" />
+            <ProjectScreens :project />
           </div>
-          <ProjectChapter :project="project" />
+          <ProjectChapter :project />
         </article>
       </div>
 
       <div class="projects__visual">
         <div
           class="projects__halo"
-          :style="{ '--halo': projects[active].colors.primary }"
+          :style="{ '--halo': activeProject?.colors.primary }"
           aria-hidden="true"
         ></div>
         <div class="projects__frame" :style="frameColors">
@@ -248,17 +237,18 @@ onBeforeUnmount(() => mm?.revert());
             :key="project.key"
             class="projects__slide"
           >
-            <ProjectScreens :project="project" />
+            <ProjectScreens :project />
           </div>
         </div>
-        <nav class="projects__dots" :aria-label="$t('projects.projectsNav')">
+        <nav class="projects__dots" :aria-label="$t('projects.nav')">
           <button
             v-for="(project, i) in projects"
             :key="project.key"
+            type="button"
             class="projects__dot"
             :class="{ 'projects__dot--active': active === i }"
             :style="{ '--dot': project.colors.primary }"
-            :aria-label="$t(`projects.${project.key}.title`)"
+            :aria-label="$t(`projects.items.${project.key}.title`)"
             :aria-current="active === i"
             @click="goTo(i)"
           ></button>
@@ -269,9 +259,6 @@ onBeforeUnmount(() => mm?.revert());
 </template>
 
 <style lang="scss" scoped>
-@use "../../../styles/variables.scss" as v;
-@use "../../../styles/mixins.scss" as m;
-
 @property --halo {
   syntax: "<color>";
   inherits: false;
@@ -301,13 +288,13 @@ onBeforeUnmount(() => mm?.revert());
   @include m.section-padding;
 
   .projects__label {
-    color: v.$on-surface-muted;
+    margin-bottom: clamp(2.5rem, 8vh, 4.5rem);
     font-size: 0.75rem;
     font-weight: 600;
-    text-transform: uppercase;
     letter-spacing: 0.2em;
     text-align: center;
-    margin-bottom: clamp(2.5rem, 8vh, 4.5rem);
+    text-transform: uppercase;
+    color: v.$on-surface-muted;
   }
 
   .projects__stage {
@@ -317,14 +304,14 @@ onBeforeUnmount(() => mm?.revert());
   }
 
   .projects__chapter {
-    min-height: 100vh;
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    min-height: 100vh;
     padding: 2rem 0;
     opacity: 0.35;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
     transition: opacity 0.5s ease;
 
     &--active {
@@ -339,11 +326,11 @@ onBeforeUnmount(() => mm?.revert());
   .projects__visual {
     position: sticky;
     top: 11vh;
-    height: 78vh;
-    align-self: start;
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    align-self: start;
+    height: 78vh;
   }
 
   .projects__halo {
@@ -362,8 +349,8 @@ onBeforeUnmount(() => mm?.revert());
   .projects__frame {
     position: relative;
     flex: 1;
-    border-radius: 1rem;
     overflow: hidden;
+    border-radius: 1rem;
     background:
       radial-gradient(
         60% 70% at 85% 10%,
@@ -394,14 +381,14 @@ onBeforeUnmount(() => mm?.revert());
   .projects__slide {
     position: absolute;
     inset: 0;
-    border-radius: 1rem;
     overflow: hidden;
+    border-radius: 1rem;
   }
 
   .projects__dots {
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
+    justify-content: center;
   }
 
   .projects__dot {
@@ -428,14 +415,12 @@ onBeforeUnmount(() => mm?.revert());
     }
 
     &:focus-visible {
-      outline: 0.125rem solid var(--dot);
       border-radius: 0.4rem;
+      outline: 0.125rem solid var(--dot);
     }
   }
-}
 
-@media (max-width: 1023px) {
-  .projects {
+  @include m.mobile {
     .projects__stage {
       grid-template-columns: 1fr;
     }
@@ -445,11 +430,11 @@ onBeforeUnmount(() => mm?.revert());
     }
 
     .projects__chapter {
-      min-height: 0;
       gap: 1.25rem;
+      min-height: 0;
       padding: 1.5rem 0 2.5rem;
-      opacity: 1;
       border-bottom: 0.0625rem solid v.$surface-2;
+      opacity: 1;
 
       &:last-child {
         border-bottom: 0;
@@ -457,18 +442,16 @@ onBeforeUnmount(() => mm?.revert());
     }
 
     .projects__inline {
-      display: block;
       position: relative;
+      display: block;
       aspect-ratio: 4 / 3;
-      border-radius: 1rem;
       overflow: hidden;
-    }
-  }
-}
+      border-radius: 1rem;
 
-@media (min-width: 640px) and (max-width: 1023px) {
-  .projects .projects__inline {
-    aspect-ratio: 16 / 10;
+      @media (min-width: 40rem) {
+        aspect-ratio: 16 / 10;
+      }
+    }
   }
 }
 </style>
