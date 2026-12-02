@@ -112,6 +112,26 @@ defineProps<{ project: Project }>();
       font-weight: 500;
       color: v.$on-surface-variant;
       border: 0.0625rem solid v.$surface-3;
+      transition:
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease,
+        translate 0.2s ease;
+
+      &:hover {
+        translate: 0 -0.125rem;
+        color: v.$on-surface;
+        border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+        background: color-mix(in oklab, var(--accent) 12%, transparent);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &:hover {
+          translate: none;
+        }
+      }
     }
   }
 
