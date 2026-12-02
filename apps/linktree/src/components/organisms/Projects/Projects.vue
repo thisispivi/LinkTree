@@ -130,6 +130,17 @@ function revealText(chapter: Element) {
         ease: "power3.out",
       })
       .from(
+        chapter.querySelector(".chapter__logo"),
+        {
+          scale: 0.4,
+          rotation: -25,
+          autoAlpha: 0,
+          duration: 0.7,
+          ease: "back.out(1.8)",
+        },
+        0
+      )
+      .from(
         chapter.querySelectorAll(".chapter__reveal"),
         {
           y: "1.125rem",
@@ -138,7 +149,19 @@ function revealText(chapter: Element) {
           duration: 0.5,
           ease: "power2.out",
         },
-        "-=0.4"
+        0.2
+      )
+      .from(
+        chapter.querySelectorAll(".chapter__stack li"),
+        {
+          y: "0.75rem",
+          scale: 0.7,
+          autoAlpha: 0,
+          stagger: 0.04,
+          duration: 0.45,
+          ease: "back.out(2.2)",
+        },
+        "<0.15"
       )
   );
 }
