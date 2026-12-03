@@ -153,8 +153,10 @@ the site to GitHub Pages. Dependabot alerts and security updates are on; the
 ## Credits
 
 - The font is [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans),
-  served by Google Fonts under the
-  [SIL Open Font License](https://openfontlicense.org/).
+  bundled with the site from
+  [Fontsource](https://fontsource.org/fonts/plus-jakarta-sans) under the
+  [SIL Open Font License](https://openfontlicense.org/), so visitors never
+  contact Google.
 - Animations use [GSAP](https://gsap.com/) and its ScrollTrigger plugin, under
   the [GSAP standard license](https://gsap.com/standard-license/).
 - GitHub, Instagram, LinkedIn, X, and YouTube logos are trademarks of
