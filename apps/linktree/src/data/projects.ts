@@ -177,7 +177,7 @@ export const projects: Project[] = [
     liveUrl: "https://linktree.pivi.dev/",
     categories: ["projects"],
     sourceUrl: "https://github.com/thisispivi/LinkTree",
-    logo: logo("Linktree"),
+    logo: logo("Linktree", "logo.webp"),
     colors: {
       primary: "#eb3678",
       background: ["#eb3678", "#fb773c", "#c7b2f9"],
