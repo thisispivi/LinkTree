@@ -11,20 +11,20 @@ copy rules into them.
 ## Repository layout
 
 - `apps/linktree/` is the Vue 3 app. Run `pnpm` commands from the repository root.
-- `apps/linktree/src/components/` follows Atomic Design: `atoms`, `molecules`,
-  `organisms`, `templates`, `pages`. `CODING_GUIDELINES.md` says what each
-  layer may hold and import.
+- `apps/linktree/src/components/` holds one flat `.vue` file per component;
+  `src/App.vue` is the page.
 - `apps/linktree/src/data/` holds the links (`links.ts`) and projects
   (`projects.ts`) shown on the page.
 - `apps/linktree/src/i18n/` holds `en.json` and `it.json`.
-- `logos/` holds brand source files; `resume/` the PDFs linked from the page.
+- `logos/` holds exported brand images (the PSD sources are kept out of git);
+  `resume/` the PDFs linked from the page.
 
 ## Required verification
 
 From the repository root, every change must pass:
 
 ```bash
-pnpm lint && pnpm knip && pnpm build && pnpm audit --audit-level=moderate
+pnpm lint && pnpm knip && pnpm build && pnpm test:e2e && pnpm audit --audit-level=moderate
 ```
 
 `pnpm lint` runs ESLint, Stylelint, and Prettier, `pnpm build` runs `vue-tsc` first. Fix

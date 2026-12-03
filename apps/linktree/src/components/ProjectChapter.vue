@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ExternalLinkIcon, GithubIcon } from "@/assets";
-import { Pill } from "@/components/atoms";
+import Pill from "@/components/Pill.vue";
 import { categoryColors, type Project } from "@/data/projects";
 
 defineProps<{ project: Project }>();

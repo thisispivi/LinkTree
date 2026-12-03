@@ -24,34 +24,25 @@ broken. The rest are checked in review.
 ```text
 src/
 ├── assets/      SVG icons and flags, exported from assets/index.ts
-├── components/  atoms → molecules → organisms → templates → pages
+├── components/  one .vue file per component, flat
 ├── data/        projects.ts and links.ts: what the page shows
 ├── i18n/        en.json, it.json, and the vue-i18n setup
 ├── styles/      variables.scss (tokens), mixins.scss, global.scss
-└── main.ts      mounts the Home page
+├── App.vue      the page layout
+└── main.ts      mounts App
 ```
 
 There is one page, so there is no router.
 
-## Atomic design
+## Components folder
 
-Each layer may import only from the layers below it.
-
-| Layer     | Holds                                     | May read `src/data`? | Example            |
-| --------- | ----------------------------------------- | -------------------- | ------------------ |
-| atoms     | One element and its styles, no logic      | No, types only       | `IconLink`, `Pill` |
-| molecules | A few atoms working together              | No, types only       | `SocialLinks`      |
-| organisms | A page section, including its animations  | Yes                  | `Projects`         |
-| templates | Page layout, with slots for the sections  | No                   | `Base`             |
-| pages     | Puts organisms into a template, no styles | No                   | `Home`             |
-
-- Atoms and molecules get everything through props and slots. They never
-  import data, so they can be reused with any content.
-- A component lives in `<layer>/<Name>/<Name>.vue`, one component per folder,
-  and is exported from `<layer>/index.ts` as
-  `export { default as Name } from "./Name/Name.vue";`.
+- One component per file in `src/components/`, imported directly
+  (`import Pill from "@/components/Pill.vue"`). No barrel files, no layers.
+- Section components (`Header`, `Projects`, `Footer`) may read `src/data`;
+  reusable pieces (`IconLink`, `Pill`, `Tooltip`) get everything through props
+  and slots.
 - Duplicated components are a design smell. Six buttons that differ only by
-  icon and URL are one atom fed from a data list.
+  icon and URL are one component fed from a data list.
 
 ## Components
 

@@ -3,8 +3,10 @@ import gsap from "gsap";
 import { onBeforeUnmount, onMounted, useTemplateRef } from "vue";
 
 import { MailIcon } from "@/assets";
-import { Avatar, CtaLink, ScrollHint } from "@/components/atoms";
-import { SocialLinks } from "@/components/molecules";
+import Avatar from "@/components/Avatar.vue";
+import CtaLink from "@/components/CtaLink.vue";
+import ScrollHint from "@/components/ScrollHint.vue";
+import SocialLinks from "@/components/SocialLinks.vue";
 import { avatarUrl, email, socialLinks } from "@/data/links";
 
 const hero = useTemplateRef<HTMLElement>("hero");

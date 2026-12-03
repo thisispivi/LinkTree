@@ -4,7 +4,7 @@ import "./styles/global.scss";
 
 import { createApp } from "vue";
 
-import { Home } from "./components/pages";
+import App from "./App.vue";
 import i18n from "./i18n";
 
-createApp(Home).use(i18n).mount("#app");
+createApp(App).use(i18n).mount("#app");

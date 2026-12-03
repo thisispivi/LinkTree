@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 
-import { IconLink, Tooltip } from "@/components/atoms";
+import IconLink from "@/components/IconLink.vue";
+import Tooltip from "@/components/Tooltip.vue";
 import type { SocialLink } from "@/data/links";
 import type { Locale } from "@/i18n";
 

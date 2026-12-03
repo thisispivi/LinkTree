@@ -141,11 +141,12 @@ the site to GitHub Pages. Dependabot alerts and security updates are on; the
 │   └── linktree/           # Vue 3 app
 │       └── src/
 │           ├── assets/     # SVG icons and flag images
-│           ├── components/ # Atomic design (atoms → molecules → organisms → templates → pages)
+│           ├── components/ # One .vue file per component
 │           ├── data/       # Projects and links shown on the page
 │           ├── i18n/       # en.json, it.json, and the vue-i18n setup
 │           ├── styles/     # SCSS tokens, mixins, global styles
-│           └── main.ts     # Mounts the Home page
+│           ├── App.vue     # The page
+│           └── main.ts     # Mounts App
 ├── logos/                  # Brand assets
 └── resume/                 # Resume PDFs (EN, IT) linked from the page
 ```

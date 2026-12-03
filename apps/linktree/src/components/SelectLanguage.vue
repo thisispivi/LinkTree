@@ -3,7 +3,7 @@ import { type Component, useId, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { ChevronIcon, ItalyIcon, UnitedKingdomIcon } from "@/assets";
-import { Tooltip } from "@/components/atoms";
+import Tooltip from "@/components/Tooltip.vue";
 import { type Locale, locales, setLocale } from "@/i18n";
 
 const flags: Record<Locale, Component> = {

@@ -7,6 +7,7 @@
     "dev:lan": "pnpm --filter linktree dev:lan",
     "build": "pnpm --filter linktree build",
     "preview": "pnpm --filter linktree preview",
+    "test:e2e": "pnpm --filter linktree test:e2e",
     "knip": "pnpm --filter linktree knip",
     "knip:fix": "pnpm --filter linktree knip:fix",
     "lint": "pnpm --filter linktree lint",
