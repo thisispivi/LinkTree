@@ -4,6 +4,7 @@
   "packageManager": "pnpm@12.25.1",
   "scripts": {
     "dev": "pnpm --filter linktree dev",
+    "dev:lan": "pnpm --filter linktree dev:lan",
     "build": "pnpm --filter linktree build",
     "preview": "pnpm --filter linktree preview",
     "knip": "pnpm --filter linktree knip",
