@@ -90,15 +90,16 @@ pnpm dev
 
 Run them from the repository root.
 
-| Command                | What it does                                |
-| ---------------------- | ------------------------------------------- |
-| `pnpm dev`             | Starts the development server               |
-| `pnpm build`           | Type checks and builds the site             |
-| `pnpm preview`         | Serves the production build                 |
-| `pnpm lint`            | ESLint                                      |
-| `pnpm lint:fix`        | Fixes lint errors                           |
-| `pnpm knip`            | Finds unused files, exports, and packages   |
-| `pnpm update:packages` | Updates dependencies with npm-check-updates |
+| Command                | What it does                                   |
+| ---------------------- | ---------------------------------------------- |
+| `pnpm dev`             | Starts the development server on this computer |
+| `pnpm dev:lan`         | Also serves it to your network, with a QR code |
+| `pnpm build`           | Type checks and builds the site                |
+| `pnpm preview`         | Serves the production build                    |
+| `pnpm lint`            | ESLint                                         |
+| `pnpm lint:fix`        | Fixes lint errors                              |
+| `pnpm knip`            | Finds unused files, exports, and packages      |
+| `pnpm update:packages` | Updates dependencies with npm-check-updates    |
 
 ## Development checks
 
