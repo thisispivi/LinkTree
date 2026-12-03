@@ -15,8 +15,24 @@ const toLocale = (tag: string | null) =>
     (locale) => tag?.split("-")[0]?.toLowerCase() === locale.split("-")[0]
   );
 
+function readStoredLocale(): string | null {
+  try {
+    return localStorage.getItem("locale");
+  } catch {
+    return null;
+  }
+}
+
+function rememberLocale(locale: Locale): void {
+  try {
+    rememberLocale(locale);
+  } catch {
+    return;
+  }
+}
+
 const initialLocale =
-  toLocale(localStorage.getItem("locale")) ??
+  toLocale(readStoredLocale()) ??
   navigator.languages.map(toLocale).find(Boolean) ??
   "en-GB";
 
@@ -29,7 +45,7 @@ const i18n = createI18n<[typeof en], Locale, false>({
 
 export function setLocale(locale: Locale): void {
   i18n.global.locale.value = locale;
-  localStorage.setItem("locale", locale);
+  rememberLocale(locale);
   document.documentElement.lang = locale;
 }
 
