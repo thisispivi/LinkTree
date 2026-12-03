@@ -4,8 +4,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
 
-import { Tooltip } from "@/components/atoms";
-import { ProjectChapter, ProjectScreens } from "@/components/molecules";
+import ProjectChapter from "@/components/ProjectChapter.vue";
+import ProjectScreens from "@/components/ProjectScreens.vue";
+import Tooltip from "@/components/Tooltip.vue";
 import { projects } from "@/data/projects";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);

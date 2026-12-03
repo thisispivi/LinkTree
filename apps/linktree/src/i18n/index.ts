@@ -25,7 +25,7 @@ function readStoredLocale(): string | null {
 
 function rememberLocale(locale: Locale): void {
   try {
-    rememberLocale(locale);
+    localStorage.setItem("locale", locale);
   } catch {
     return;
   }

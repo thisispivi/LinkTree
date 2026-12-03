@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import { ChevronIcon } from "@/assets";
-import { BubbleBackground, Tooltip } from "@/components/atoms";
-import { SelectLanguage } from "@/components/molecules";
-import { Footer } from "@/components/organisms";
-
-defineSlots<{ default(): unknown }>();
+import BubbleBackground from "@/components/BubbleBackground.vue";
+import Footer from "@/components/Footer.vue";
+import Header from "@/components/Header.vue";
+import Projects from "@/components/Projects.vue";
+import SelectLanguage from "@/components/SelectLanguage.vue";
+import Tooltip from "@/components/Tooltip.vue";
 </script>
 
 <template>
   <BubbleBackground />
   <SelectLanguage class="base__language" />
   <main class="base__content">
-    <slot />
+    <Header />
+    <Projects />
   </main>
   <Footer class="base__content" />
   <Tooltip class="base__top" :text="$t('backToTop.label')">
