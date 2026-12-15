@@ -22,6 +22,10 @@ overrides:
   # ESLint plugin still asks for glob 10. It only calls globSync, which glob 14
   # keeps. Drop this once the plugin moves to glob 14.
   "@intlify/eslint-plugin-vue-i18n>glob": ^14.0.7
+  # GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff and a third css-what advisory:
+  # vite-svg-loader pulls svgo 3, which pins css-what 6. Drop this once svgo
+  # moves to css-what 8.
+  "css-what@<8.1.0": ^8.1.0
 
 auditConfig:
   ignoreGhsas:
