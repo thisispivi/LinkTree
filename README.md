@@ -12,6 +12,12 @@ pointer, scroll-triggered animations, and English and Italian translations.
 
 The site is live at <https://linktree.pivi.dev/>.
 
+## Screenshots
+
+Taken from the live site.
+
+![Landing page with profile and social links](./docs/screenshots/home.jpg)
+
 ## Tech Stack
 
 - **Framework**: Vue 3 (Composition API and `<script setup>`).
