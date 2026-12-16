@@ -47,3 +47,42 @@ export const socialLinks: SocialLink[] = [
     url: "https://www.youtube.com/@andreapiras4885",
   },
 ];
+
+export const authorName = "Andrea Piras (Pivi)";
+
+export const authorLinks = [
+  { name: "GitHub", url: "https://github.com/thisispivi" },
+  { name: "Linktree", url: "https://linktree.pivi.dev/" },
+];
+
+export const credits = [
+  {
+    key: "font",
+    name: "Plus Jakarta Sans",
+    url: "https://fontsource.org/fonts/plus-jakarta-sans",
+    license: "SIL Open Font License",
+    licenseUrl: "https://openfontlicense.org/",
+  },
+  {
+    key: "animations",
+    name: "GSAP",
+    url: "https://gsap.com/",
+    license: "GSAP Standard License",
+    licenseUrl: "https://gsap.com/standard-license/",
+  },
+  {
+    key: "flag",
+    name: "Twemoji",
+    url: "https://github.com/jdecked/twemoji",
+    license: "CC BY 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+  },
+  {
+    key: "icon",
+    name: "Lucide",
+    url: "https://lucide.dev/",
+    license: "ISC License",
+    licenseUrl: "https://lucide.dev/license",
+  },
+  { key: "images", name: "Bunny CDN", url: "https://bunny.net/" },
+] as const;

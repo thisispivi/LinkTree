@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { repositoryUrl } from "@/data/links";
+import FooterLink from "@/components/FooterLink.vue";
+import { authorLinks, authorName, credits, repositoryUrl } from "@/data/links";
 
 const version = __APP_VERSION__;
 const year = new Date().getFullYear();
@@ -9,18 +10,32 @@ const year = new Date().getFullYear();
   <footer class="site-footer">
     <div class="site-footer__line"></div>
     <p class="site-footer__text">
-      &copy; {{ year }} Andrea Piras ·
-      <a
-        :href="`${repositoryUrl}/releases/tag/v${version}`"
-        target="_blank"
-        rel="noopener noreferrer"
-        >v{{ version }}</a
+      &copy; {{ year }} {{ authorName }} ·
+      <template v-for="link in authorLinks" :key="link.url">
+        <FooterLink :href="link.url">{{ link.name }}</FooterLink> ·
+      </template>
+      <FooterLink :href="`${repositoryUrl}/releases/tag/v${version}`"
+        >v{{ version }}</FooterLink
       >
       ·
-      <a :href="repositoryUrl" target="_blank" rel="noopener noreferrer"
-        >GitHub</a
-      >
+      <FooterLink :href="repositoryUrl">{{ $t("footer.source") }}</FooterLink>
     </p>
+    <details class="site-footer__text site-footer__credits">
+      <summary>{{ $t("footer.credits") }}</summary>
+      <ul>
+        <li v-for="credit in credits" :key="credit.key">
+          <FooterLink :href="credit.url">{{ credit.name }}</FooterLink> ·
+          {{ $t(`footer.items.${credit.key}`) }}
+          <template v-if="'licenseUrl' in credit">
+            ·
+            <FooterLink :href="credit.licenseUrl">{{
+              credit.license
+            }}</FooterLink>
+          </template>
+        </li>
+        <li>{{ $t("footer.trademarks") }}</li>
+      </ul>
+    </details>
   </footer>
 </template>
 
@@ -46,11 +61,26 @@ const year = new Date().getFullYear();
     font-weight: 500;
     letter-spacing: 0.08em;
     color: v.$on-surface-muted;
+  }
 
-    a {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
+  .site-footer__credits {
+    max-width: 30rem;
+    text-align: center;
+
+    summary {
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: 0.125rem solid v.$pink;
+        outline-offset: 0.125rem;
+      }
+    }
+
+    ul {
+      display: grid;
+      gap: 0.5rem;
+      padding: 0;
+      list-style: none;
     }
   }
 }
