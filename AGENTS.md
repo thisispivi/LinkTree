@@ -67,7 +67,8 @@ following [Semantic Versioning](https://semver.org/):
 
 - Compare against the last tag (`git describe --tags --abbrev=0`) and pick
   the highest bump the change needs. Bump once per pull request.
-- The footer shows the version and links to its release and the repository.
+- The footer shows the author links, the credits and the version, and links to
+  that release and the repository.
 - Never create tags, GitHub releases, or changelog entries yourself.
 - The pull request title is the release note. The "Version bump" check fails
   when code changes without a bump, unless the title type is `docs`, `test`,

@@ -93,6 +93,7 @@ export default defineConfig(
             "/^projects\\.items\\./",
             "/^categories\\./",
             "/^socials\\./",
+            "/^footer\\.items\\./",
           ],
         },
       ],

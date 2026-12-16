@@ -76,5 +76,18 @@
     "projects": "Progetti",
     "aiGenerated": "Generato con l'AI",
     "deprecated": "Deprecato"
+  },
+  "footer": {
+    "source": "Codice sorgente",
+    "newTab": "(si apre in una nuova scheda)",
+    "credits": "Crediti",
+    "trademarks": "I loghi di GitHub, Instagram, LinkedIn, X e YouTube sono marchi dei rispettivi proprietari.",
+    "items": {
+      "font": "font",
+      "animations": "animazioni",
+      "flag": "bandiera italiana",
+      "icon": "icona del link esterno",
+      "images": "hosting delle immagini dei progetti"
+    }
   }
 }

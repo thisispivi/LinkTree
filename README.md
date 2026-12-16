@@ -153,6 +153,8 @@ the site to GitHub Pages. Dependabot alerts and security updates are on; the
 
 ## Credits
 
+Made by [Andrea Piras (Pivi)](https://linktree.pivi.dev/) · [GitHub](https://github.com/thisispivi)
+
 - The font is [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans),
   bundled with the site from
   [Fontsource](https://fontsource.org/fonts/plus-jakarta-sans) under the
@@ -162,6 +164,10 @@ the site to GitHub Pages. Dependabot alerts and security updates are on; the
   the [GSAP standard license](https://gsap.com/standard-license/).
 - GitHub, Instagram, LinkedIn, X, and YouTube logos are trademarks of
   their owners.
+- The flag of Italy is from [Twemoji](https://github.com/jdecked/twemoji),
+  under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- The external link icon is from [Lucide](https://lucide.dev/), under the
+  [ISC License](https://lucide.dev/license).
 - Project images are hosted on [Bunny CDN](https://bunny.net/).
 
 ## License

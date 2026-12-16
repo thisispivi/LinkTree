@@ -72,9 +72,9 @@ There is one page, so there is no router.
   remove a key in both files in the same change. **(types)**
 - A key used in code must exist **(lint)**, and a key nothing uses must be
   deleted **(lint)**. Dynamic keys are allowed only under `projects.items`,
-  `categories`, and `socials`, which mirror `src/data`.
+  `categories`, `socials`, and `footer.items`, which mirror `src/data`.
 - Keys are camelCase and grouped by section: `hero`, `socials`, `language`,
-  `backToTop`, `projects`, `categories`.
+  `backToTop`, `projects`, `categories`, `footer`.
 - Switch language only with `setLocale`, which also updates `<html lang>` and
   remembers the choice.
 

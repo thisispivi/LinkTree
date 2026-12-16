@@ -76,5 +76,18 @@
     "projects": "Projects",
     "aiGenerated": "AI-generated",
     "deprecated": "Deprecated"
+  },
+  "footer": {
+    "source": "Source",
+    "newTab": "(opens in a new tab)",
+    "credits": "Credits",
+    "trademarks": "GitHub, Instagram, LinkedIn, X, and YouTube logos are trademarks of their owners.",
+    "items": {
+      "font": "font",
+      "animations": "animations",
+      "flag": "flag of Italy",
+      "icon": "external link icon",
+      "images": "hosting of the project images"
+    }
   }
 }
