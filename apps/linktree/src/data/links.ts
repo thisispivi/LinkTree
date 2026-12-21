@@ -50,11 +50,6 @@ export const socialLinks: SocialLink[] = [
 
 export const authorName = "Andrea Piras (Pivi)";
 
-export const authorLinks = [
-  { name: "GitHub", url: "https://github.com/thisispivi" },
-  { name: "Linktree", url: "https://linktree.pivi.dev/" },
-];
-
 export const credits = [
   {
     key: "font",

@@ -87,11 +87,11 @@
     "credits": "Crediti",
     "trademarks": "I loghi di GitHub, Instagram, LinkedIn, X e YouTube sono marchi dei rispettivi proprietari.",
     "items": {
-      "font": "font",
-      "animations": "animazioni",
-      "flag": "bandiera italiana",
-      "icon": "icona del link esterno",
-      "images": "hosting delle immagini dei progetti"
+      "font": "Font",
+      "animations": "Animazioni",
+      "flag": "Bandiera italiana",
+      "icon": "Icona link esterno",
+      "images": "Hosting immagini"
     }
   }
 }

@@ -87,11 +87,11 @@
     "credits": "Credits",
     "trademarks": "GitHub, Instagram, LinkedIn, X, and YouTube logos are trademarks of their owners.",
     "items": {
-      "font": "font",
-      "animations": "animations",
-      "flag": "flag of Italy",
-      "icon": "external link icon",
-      "images": "hosting of the project images"
+      "font": "Font",
+      "animations": "Animations",
+      "flag": "Flag of Italy",
+      "icon": "External link icon",
+      "images": "Image hosting"
     }
   }
 }

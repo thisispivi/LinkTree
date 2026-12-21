@@ -16,6 +16,7 @@ defineSlots<{ default: () => unknown }>();
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 0.2em;
+  white-space: nowrap;
 
   &:focus-visible {
     outline: 0.125rem solid v.$pink;

@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { ChevronIcon } from "@/assets";
 import FooterLink from "@/components/FooterLink.vue";
-import { authorLinks, authorName, credits, repositoryUrl } from "@/data/links";
+import { authorName, credits, repositoryUrl } from "@/data/links";
 
 const version = __APP_VERSION__;
 const year = new Date().getFullYear();
@@ -11,30 +12,33 @@ const year = new Date().getFullYear();
     <div class="site-footer__line"></div>
     <p class="site-footer__text">
       &copy; {{ year }} {{ authorName }} ·
-      <template v-for="link in authorLinks" :key="link.url">
-        <FooterLink :href="link.url">{{ link.name }}</FooterLink> ·
-      </template>
       <FooterLink :href="`${repositoryUrl}/releases/tag/v${version}`"
         >v{{ version }}</FooterLink
       >
       ·
       <FooterLink :href="repositoryUrl">{{ $t("footer.source") }}</FooterLink>
     </p>
-    <details class="site-footer__text site-footer__credits">
-      <summary>{{ $t("footer.credits") }}</summary>
-      <ul>
-        <li v-for="credit in credits" :key="credit.key">
-          <FooterLink :href="credit.url">{{ credit.name }}</FooterLink> ·
-          {{ $t(`footer.items.${credit.key}`) }}
-          <template v-if="'licenseUrl' in credit">
-            ·
-            <FooterLink :href="credit.licenseUrl">{{
-              credit.license
-            }}</FooterLink>
-          </template>
-        </li>
-        <li>{{ $t("footer.trademarks") }}</li>
-      </ul>
+    <details class="site-footer__credits">
+      <summary class="site-footer__text">
+        {{ $t("footer.credits") }}
+        <ChevronIcon class="site-footer__chevron" aria-hidden="true" />
+      </summary>
+      <dl>
+        <template v-for="credit in credits" :key="credit.key">
+          <dt>{{ $t(`footer.items.${credit.key}`) }}</dt>
+          <dd>
+            <FooterLink :href="credit.url">{{ credit.name }}</FooterLink>
+            <template v-if="'licenseUrl' in credit">
+              <FooterLink
+                class="site-footer__license"
+                :href="credit.licenseUrl"
+                >{{ credit.license }}</FooterLink
+              >
+            </template>
+          </dd>
+        </template>
+      </dl>
+      <p class="site-footer__note">{{ $t("footer.trademarks") }}</p>
     </details>
   </footer>
 </template>
@@ -44,7 +48,7 @@ const year = new Date().getFullYear();
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1rem;
   padding: 3rem 2rem 6rem;
   scroll-snap-align: end;
 
@@ -61,14 +65,31 @@ const year = new Date().getFullYear();
     font-weight: 500;
     letter-spacing: 0.08em;
     color: v.$on-surface-muted;
+    text-align: center;
   }
 
   .site-footer__credits {
-    max-width: 30rem;
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 32rem;
 
     summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      border-radius: 0.25rem;
+      list-style: none;
       cursor: pointer;
+      transition: color 0.2s;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:hover {
+        color: v.$on-surface-variant;
+      }
 
       &:focus-visible {
         outline: 0.125rem solid v.$pink;
@@ -76,12 +97,56 @@ const year = new Date().getFullYear();
       }
     }
 
-    ul {
-      display: grid;
-      gap: 0.5rem;
-      padding: 0;
-      list-style: none;
+    &[open] .site-footer__chevron {
+      transform: rotate(90deg);
     }
+
+    dl {
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: 0.5rem 1rem;
+      margin: 1rem 0 0;
+      padding: 1rem 1.25rem;
+      border: 0.0625rem solid v.$surface-3;
+      border-radius: 0.75rem;
+      background: v.$surface-1;
+      font-size: 0.75rem;
+    }
+
+    dt {
+      color: v.$on-surface-muted;
+      text-align: right;
+    }
+
+    dd {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 0.5rem;
+      margin: 0;
+      color: v.$on-surface-variant;
+    }
+  }
+
+  .site-footer__chevron {
+    width: 0.875rem;
+    height: 0.875rem;
+    transform: rotate(-90deg);
+    transition: transform 0.2s;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .site-footer__license {
+    color: v.$on-surface-subtle;
+  }
+
+  .site-footer__note {
+    margin: 0.75rem 0 0;
+    font-size: 0.6875rem;
+    color: v.$on-surface-subtle;
+    text-align: center;
   }
 }
 </style>
