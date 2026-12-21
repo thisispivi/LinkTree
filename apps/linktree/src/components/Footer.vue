@@ -73,6 +73,7 @@ const year = new Date().getFullYear();
     flex-direction: column;
     align-items: center;
     max-width: 32rem;
+    interpolate-size: allow-keywords;
 
     summary {
       display: inline-flex;
@@ -99,6 +100,28 @@ const year = new Date().getFullYear();
 
     &[open] .site-footer__chevron {
       transform: rotate(90deg);
+    }
+
+    &::details-content {
+      block-size: 0;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-0.5rem);
+      transition:
+        block-size 0.35s ease,
+        opacity 0.35s ease,
+        transform 0.35s ease,
+        content-visibility 0.35s allow-discrete;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    &[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+      transform: none;
     }
 
     dl {
