@@ -49,6 +49,10 @@
         "title": "DailyLog",
         "description": "A private journal for meals, training, sleep, and body weight. Each record takes a few taps, now or for a past day. Reports show trends in charts and export any period to PDF or Excel."
       },
+      "quickSlate": {
+        "title": "QuickSlate",
+        "description": "A self-hosted Markdown notebook for quick capture on desktop and phone. Notes save as you type, stay available offline, and sync when the server is back. Folders, tags, search, attachments, and Mermaid diagrams come along without getting in the way."
+      },
       "music": {
         "title": "Music",
         "description": "A static site for a series of Spotify playlists. Each issue has its cover, its tracklist, and the Spotify player. Statistics show the top artists, the repeated tracks, and a timeline of releases and pauses."
@@ -59,7 +63,7 @@
       },
       "resume": {
         "title": "Resume Builder",
-        "description": "A resume builder with inline editing next to a live A4 preview. It offers 15 templates, 55 palettes, 22 fonts, and Europass sections. The resume exports to PDF, and everything stays in the browser."
+        "description": "A resume builder with a guided form next to a live A4 preview. It offers 45 templates, 55 palettes, and 50 fonts, with an English and Italian interface. The resume downloads as a multi-page PDF, and everything stays in the browser."
       },
       "tennisdle": {
         "title": "Tennisdle",
