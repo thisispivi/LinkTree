@@ -156,6 +156,23 @@ export const projects: Project[] = [
     ],
   },
   {
+    key: "quickSlate",
+    liveUrl: "https://demo.quickslate.pivi.dev/",
+    categories: ["projects", "aiGenerated"],
+    sourceUrl: "https://github.com/thisispivi/QuickSlate",
+    logo: logo("QuickSlate"),
+    colors: {
+      primary: "#91c7b7",
+      background: ["#91c7b7", "#367c6c", "#2c403a"],
+    },
+    stack: ["React", "TypeScript", "Vite", "Fastify", "PostgreSQL", "Docker"],
+    screens: [
+      screen("QuickSlate", "editor", "desktop", 1440),
+      screen("QuickSlate", "list", "desktop", 1440),
+      screen("QuickSlate", "editor-mobile", "phone", 390),
+    ],
+  },
+  {
     key: "music",
     liveUrl: "https://music.pivi.dev/",
     categories: ["projects", "aiGenerated"],
@@ -197,13 +214,13 @@ export const projects: Project[] = [
     logo: logo("Resume"),
     colors: {
       primary: "#2a9bb5",
-      background: ["#2a9bb5", "#7fd1e0", "#0f4c5c"],
+      background: ["#2a9bb5", "#9fd3dc", "#0e6a7b"],
     },
-    stack: ["React", "TypeScript", "Vite", "SCSS", "jsPDF"],
+    stack: ["React", "TypeScript", "Vite", "SCSS", "i18next"],
     screens: [
-      screen("Resume", "design"),
-      screen("Resume", "editor"),
-      screen("Resume", "export-mobile", "phone"),
+      screen("Resume", "design", "desktop", 1440),
+      screen("Resume", "editor", "desktop", 1440),
+      screen("Resume", "templates", "desktop", 1800),
     ],
   },
   {

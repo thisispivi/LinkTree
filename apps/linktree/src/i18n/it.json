@@ -49,6 +49,10 @@
         "title": "DailyLog",
         "description": "Un diario privato per pasti, allenamenti, sonno e peso. Ogni voce si aggiunge in pochi tocchi, subito o per un giorno passato. I report mostrano l'andamento con grafici ed esportano qualsiasi periodo in PDF o Excel."
       },
+      "quickSlate": {
+        "title": "QuickSlate",
+        "description": "Un blocco note Markdown self-hosted per appunti veloci da desktop e telefono. Le note si salvano mentre scrivi, restano disponibili offline e si sincronizzano quando il server torna raggiungibile. Cartelle, tag, ricerca, allegati e diagrammi Mermaid ci sono senza intralciare."
+      },
       "music": {
         "title": "Music",
         "description": "Un sito statico per una serie di playlist Spotify. Ogni uscita ha la sua copertina, la tracklist e il player di Spotify. Le statistiche mostrano gli artisti più presenti, i brani ripetuti e la cronologia di uscite e pause."
@@ -59,7 +63,7 @@
       },
       "resume": {
         "title": "Resume Builder",
-        "description": "Un editor di curriculum con modifica diretta accanto a un'anteprima A4 in tempo reale. Offre 15 template, 55 palette, 22 font e le sezioni Europass. Il curriculum si esporta in PDF e tutto resta nel browser."
+        "description": "Un editor di curriculum con un modulo guidato accanto a un'anteprima A4 in tempo reale. Offre 45 template, 55 palette e 50 font, con interfaccia in italiano e inglese. Il curriculum si scarica come PDF multipagina e tutto resta nel browser."
       },
       "tennisdle": {
         "title": "Tennisdle",
