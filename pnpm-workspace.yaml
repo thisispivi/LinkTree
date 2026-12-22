@@ -26,6 +26,10 @@ overrides:
   # vite-svg-loader pulls svgo 3, which pins css-what 6. Drop this once svgo
   # moves to css-what 8.
   "css-what@<8.1.0": ^8.1.0
+  # GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj, GHSA-pvqx-4ghw-x6gp and two more
+  # domutils advisories: postcss-html and svgo 3 still ask for domutils 3. Drop
+  # this once both move to domutils 4.1.
+  "domutils@<4.1.0": ^4.1.0
   # GHSA-wp8c-jm64-5g84: the vue-i18n ESLint plugin still asks for parse5 7.
   # Drop this once it moves to parse5 8.
   "parse5@<8.1.1": ^8.1.1
