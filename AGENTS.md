@@ -34,6 +34,10 @@ A change the page can show (markup, styles, animation, copy) is not done until
 you have looked at it in a browser at desktop and mobile widths, in English and
 Italian, and the console has no errors.
 
+New UI follows the page's own style (the tokens in
+`apps/linktree/src/styles/variables.scss`) unless the task says otherwise.
+A design borrowed from another project lends its layout, not its look.
+
 ## Common tasks
 
 - **Add a project**: an entry in `src/data/projects.ts`, its logo and screens
