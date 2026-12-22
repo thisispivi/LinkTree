@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import { ref, useId } from "vue";
+
 import { ChevronIcon } from "@/assets";
 import FooterLink from "@/components/FooterLink.vue";
 import { authorName, credits, repositoryUrl } from "@/data/links";
 
 const version = __APP_VERSION__;
 const year = new Date().getFullYear();
+const isOpen = ref(false);
+const panelId = useId();
 </script>
 
 <template>
@@ -18,28 +22,41 @@ const year = new Date().getFullYear();
       ·
       <FooterLink :href="repositoryUrl">{{ $t("footer.source") }}</FooterLink>
     </p>
-    <details class="site-footer__credits">
-      <summary class="site-footer__text">
+    <div
+      class="site-footer__credits"
+      :class="{ 'site-footer__credits--open': isOpen }"
+    >
+      <button
+        type="button"
+        class="site-footer__text site-footer__toggle"
+        :aria-expanded="isOpen"
+        :aria-controls="panelId"
+        @click="isOpen = !isOpen"
+      >
         {{ $t("footer.credits") }}
         <ChevronIcon class="site-footer__chevron" aria-hidden="true" />
-      </summary>
-      <dl>
-        <template v-for="credit in credits" :key="credit.key">
-          <dt>{{ $t(`footer.items.${credit.key}`) }}</dt>
-          <dd>
-            <FooterLink :href="credit.url">{{ credit.name }}</FooterLink>
-            <template v-if="'licenseUrl' in credit">
-              <FooterLink
-                class="site-footer__license"
-                :href="credit.licenseUrl"
-                >{{ credit.license }}</FooterLink
-              >
+      </button>
+      <div :id="panelId" class="site-footer__panel">
+        <div class="site-footer__clip">
+          <dl>
+            <template v-for="credit in credits" :key="credit.key">
+              <dt>{{ $t(`footer.items.${credit.key}`) }}</dt>
+              <dd>
+                <FooterLink :href="credit.url">{{ credit.name }}</FooterLink>
+                <template v-if="'licenseUrl' in credit">
+                  <FooterLink
+                    class="site-footer__license"
+                    :href="credit.licenseUrl"
+                    >{{ credit.license }}</FooterLink
+                  >
+                </template>
+              </dd>
             </template>
-          </dd>
-        </template>
-      </dl>
-      <p class="site-footer__note">{{ $t("footer.trademarks") }}</p>
-    </details>
+          </dl>
+          <p class="site-footer__note">{{ $t("footer.trademarks") }}</p>
+        </div>
+      </div>
+    </div>
   </footer>
 </template>
 
@@ -73,20 +90,16 @@ const year = new Date().getFullYear();
     flex-direction: column;
     align-items: center;
     max-width: 32rem;
-    interpolate-size: allow-keywords;
-
-    summary {
+    .site-footer__toggle {
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
+      border: 0;
       border-radius: 0.25rem;
-      list-style: none;
+      background: none;
+      font-family: inherit;
       cursor: pointer;
       transition: color 0.2s;
-
-      &::-webkit-details-marker {
-        display: none;
-      }
 
       &:hover {
         color: v.$on-surface-variant;
@@ -98,30 +111,37 @@ const year = new Date().getFullYear();
       }
     }
 
-    &[open] .site-footer__chevron {
-      transform: rotate(90deg);
-    }
-
-    &::details-content {
-      block-size: 0;
-      overflow: hidden;
+    .site-footer__panel {
+      display: grid;
+      grid-template-rows: 0fr;
       opacity: 0;
       transform: translateY(-0.5rem);
+      visibility: hidden;
       transition:
-        block-size 0.35s ease,
+        grid-template-rows 0.35s ease,
         opacity 0.35s ease,
         transform 0.35s ease,
-        content-visibility 0.35s allow-discrete;
+        visibility 0.35s;
 
       @media (prefers-reduced-motion: reduce) {
         transition: none;
       }
     }
 
-    &[open]::details-content {
-      block-size: auto;
+    .site-footer__clip {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    &--open .site-footer__panel {
+      grid-template-rows: 1fr;
       opacity: 1;
       transform: none;
+      visibility: visible;
+    }
+
+    &--open .site-footer__chevron {
+      transform: rotate(90deg);
     }
 
     dl {
