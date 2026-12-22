@@ -34,3 +34,19 @@ test("the page still works when storage is blocked", async ({ page }) => {
   await page.getByRole("button", { name: "Italiano" }).click();
   await expect(page.getByText("Contattami", { exact: true })).toBeVisible();
 });
+
+test("the credits animate shut and end up hidden", async ({ page }) => {
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Credits" });
+  const note = page.locator(".site-footer__note");
+  await expect(note).toBeHidden();
+  await toggle.click();
+  await expect(note).toBeVisible();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await toggle.click();
+  const running = await page
+    .locator(".site-footer__panel")
+    .evaluate((panel) => panel.getAnimations().length);
+  expect(running).toBeGreaterThan(0);
+  await expect(note).toBeHidden();
+});
