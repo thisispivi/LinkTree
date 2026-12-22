@@ -12,6 +12,15 @@ test("every link goes somewhere real", async ({ page }) => {
   for (const href of hrefs) expect(href).toMatch(/^(https:\/\/|mailto:|#)/);
 });
 
+test("shared links have a preview", async ({ page }) => {
+  await page.goto("/");
+  for (const property of ["og:title", "og:description", "og:image", "og:url"])
+    await expect(page.locator(`meta[property="${property}"]`)).toHaveAttribute(
+      "content",
+      /.+/
+    );
+});
+
 test("the chosen language survives a reload", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /language/i }).click();
