@@ -153,6 +153,7 @@ function choose(next: Locale) {
     }
 
     &[aria-current="true"] {
+      color: v.$surface-0;
       background: v.$orange;
       cursor: default;
     }
