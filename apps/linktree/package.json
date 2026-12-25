@@ -1,7 +1,7 @@
 {
   "name": "linktree",
   "private": true,
-  "version": "1.10.4",
+  "version": "1.10.5",
   "homepage": "linktree.pivi.dev",
   "type": "module",
   "scripts": {
