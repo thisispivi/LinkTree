@@ -16,12 +16,16 @@ allowBuilds:
   "esbuild": true
 
 overrides:
+  # GHSA-2xrw-5p2q-h55j: remove once tooling requires js-yaml 4.3.3.
+  "js-yaml@>=4 <4.3.3": ^4.3.3
+  # Remove when the lint tools require a patched minimatch.
+  "minimatch@>=11 <11.0.25": ^11.0.25
   # GHSA-ghv9-86vm-4v8m: ESLint still asks for cross-spawn 7.0.
   "cross-spawn@>=7.0.0 <7.1.0": ^7.1.2
   # GHSA-3g3m-2fjr-6pw4, GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4: the vue-i18n
-  # ESLint plugin still asks for glob 10. It only calls globSync, which glob 14
-  # keeps. Drop this once the plugin moves to glob 14.
-  "@intlify/eslint-plugin-vue-i18n>glob": ^14.0.7
+  # ESLint plugin still asks for glob 10. It only calls globSync, which glob 15
+  # keeps. Drop this once the plugin moves to glob 15.
+  "@intlify/eslint-plugin-vue-i18n>glob": ^15.0.14
   # GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff and a third css-what advisory:
   # vite-svg-loader pulls svgo 3, which pins css-what 6. Drop this once svgo
   # moves to css-what 8.
